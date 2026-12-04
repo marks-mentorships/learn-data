@@ -1,12 +1,13 @@
 function lessonPath() {
   const parts = location.pathname.split("/").filter(Boolean);
   const start = parts.findIndex((part) => part === "terminal" || part === "dbt" || part === "airflow");
-  if (start < 0) return "";
-  return parts.slice(start).join("/");
+  if (start < 0 || parts[start + 1] !== "lessons") return "";
+  const rel = parts.slice(start).join("/");
+  return rel.endsWith(".html") ? rel : `${rel}.html`;
 }
 
 const path = lessonPath();
-if (path.endsWith(".html")) {
+if (path) {
   const ask = document.createElement("div");
   ask.className = "ask";
   ask.innerHTML = `
