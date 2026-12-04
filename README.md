@@ -1,0 +1,41 @@
+# Learn Data
+
+Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes.
+
+**Browse every lesson:** https://marks-mentorships.github.io/learn-data/
+
+| # | Course | What you learn | Size |
+|---|---|---|---|
+| 1 | [Terminal](terminal/) | Navigate, files, pipes, PATH, Git and SSH. Mac or Windows (WSL). | 8 stages, 9 lessons, 25 exercises |
+| 2 | [dbt](dbt/) | A dbt project on DuckDB, from your first model to production patterns. No cloud account. | 8 stages, 16 lessons, 34 exercises |
+| 3 | [Airflow](airflow/) | Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic tasks. | 4 stages, 10 lessons, 32 exercises |
+
+Take them in order. The dbt and Airflow courses assume you are comfortable in a terminal.
+
+## Start
+
+```bash
+git clone https://github.com/marks-mentorships/learn-data.git
+cd learn-data/terminal   # or dbt, or airflow
+```
+
+Then follow that course's README. Each course is self-contained: its own CLI, its own Python environment, its own progress.
+
+## The curriculum
+
+[`curriculum.yaml`](curriculum.yaml) lists every stage, lesson and exercise of all three courses in one file. It is generated: each course CLI reads its own `<course>/curriculum.yaml`. To change the curriculum, edit the course file, then run:
+
+```bash
+uv run build.py   # rewrites curriculum.yaml and index.html, and fails on any missing lesson file
+```
+
+`index.html` is the GitHub Pages site.
+
+## License
+
+- Code (CLIs, verifiers, exercises, tests): [MIT](LICENSE)
+- Lessons, hints, quizzes and drawings: [CC BY 4.0](LICENSE-CONTENT)
+
+## Credits
+
+Written by [Mark Pham](https://github.com/MarkPhamm). The Airflow course was co-written with Vu Trinh.
