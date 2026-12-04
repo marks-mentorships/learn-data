@@ -34,7 +34,7 @@ uv run build.py   # rewrites curriculum.yaml and index.html, and fails on any mi
 ## License
 
 - Code (CLIs, verifiers, exercises, tests): [MIT](LICENSE)
-- Lessons, hints, quizzes and drawings: [CC BY 4.0](LICENSE-CONTENT)
+- Lessons, hints, quizzes and drawings: [CC BY 4.0](docs/CONTENT-LICENSE.md)
 
 ## Credits
 

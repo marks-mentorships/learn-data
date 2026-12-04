@@ -16,4 +16,4 @@ https://github.com/marks-mentorships/learn-data, CC BY 4.0"
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 All code (everything not listed above, including cli/, verifier/, exercises/,
-originals/, tests/ and scripts) is licensed under the MIT License in LICENSE.
+originals/, tests/ and scripts) is licensed under the MIT License in ../LICENSE.
