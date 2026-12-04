@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
-import { cleanHistory, handle, htmlToText, readLesson } from "./ask.mjs";
+import { cleanHistory, handle, htmlToText, readLesson } from "./functions/ask.mjs";
 
-const root = path.resolve(import.meta.dirname, "../..");
+const root = path.resolve(import.meta.dirname, "..");
 const lesson = "terminal/lessons/stage1/pwd_ls_cd.html";
 
 test("htmlToText keeps the words and drops the tags", () => {
