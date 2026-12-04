@@ -132,6 +132,14 @@ ol {{ margin:0 0 12px; padding-left:1.6em; }}
 li {{ margin:4px 0; }}
 .tag {{ font-size:.85rem; border:1.5px solid var(--grey); border-radius:var(--sketch); padding:0 8px; color:var(--grey); white-space:nowrap; }}
 .tag.exercise {{ color:var(--blue); border-color:currentColor; }}
+form {{ border:2px solid var(--ink); border-radius:var(--sketch); padding:12px 20px 20px; }}
+label {{ display:block; font-family:var(--hand); font-size:1.1rem; margin:12px 0 4px; }}
+input, select, textarea {{ width:100%; font:inherit; padding:6px 10px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; background:var(--bg); }}
+input:focus, select:focus, textarea:focus {{ outline:2px solid var(--violet); outline-offset:1px; }}
+.hint {{ color:var(--grey); font-size:.9rem; margin:4px 0 0; }}
+.hidden {{ display:none; }}
+button {{ margin-top:16px; font-family:var(--hand); font-size:1.2rem; background:var(--hi); color:var(--ink); border:2px solid var(--ink); border-radius:var(--sketch); padding:4px 22px; cursor:pointer; }}
+button:hover {{ background:var(--violet); color:#fff; }}
 footer {{ margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }}
 </style>
 </head>
@@ -140,8 +148,32 @@ footer {{ margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px das
   <h1><span class="hi">Learn Data</span></h1>
   <p class="lede">Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes. Take them in order: {total} lessons and exercises in all.</p>
   <img class="hero" src="assets/hero.webp" width="1600" height="820" alt="A stick figure points at three boxes in order: terminal (25 exercises, highlighted, start here), dbt (34 exercises) and airflow (32 exercises). Below, a loop: write code, run check, pass; a blue arrow goes from run check back to write code labelled fail? fix it.">
-  <nav>{''.join(nav)}<a href="{REPO}">GitHub</a></nav>
+  <nav>{''.join(nav)}<a href="#submit">Submit project</a><a href="{REPO}">GitHub</a></nav>
   {''.join(body)}
+<section id="submit">
+  <h2><span class="hi">Submit your project</span></h2>
+  <p>Built something with what you learned? Send us the GitHub link and we will check it.</p>
+  <form name="project-submission" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="project-submission">
+    <p class="hidden"><label>Do not fill this in: <input name="bot-field"></label></p>
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" required autocomplete="name">
+    <label for="f-email">Email</label>
+    <input id="f-email" name="email" type="email" required autocomplete="email">
+    <label for="f-course">Course</label>
+    <select id="f-course" name="course" required>
+      <option value="">Pick a course</option>
+      {''.join(f'<option value="{e(c["id"])}">{e(c["title"])}</option>' for c in courses)}
+      <option value="other">Other</option>
+    </select>
+    <label for="f-repo">GitHub project link</label>
+    <input id="f-repo" name="github_url" type="url" required placeholder="https://github.com/you/your-project" pattern="https://github\\.com/[A-Za-z0-9_.\\-]+/[A-Za-z0-9_.\\-]+/?.*">
+    <p class="hint">The repo must be public so we can open it.</p>
+    <label for="f-notes">Anything we should look at? (optional)</label>
+    <textarea id="f-notes" name="notes" rows="4"></textarea>
+    <button type="submit">Send for review</button>
+  </form>
+</section>
   <footer>
     By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Airflow course and course engine co-written with Vu Trinh.
     Code is MIT, lessons and drawings are CC BY 4.0. See <a href="{REPO}">the repo</a>.
