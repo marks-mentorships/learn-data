@@ -75,7 +75,7 @@ def render(courses):
             stages.append(f'<details open><summary>{e(s["title"])} <span class="count">{len(s["items"])}</span></summary><ol>{"".join(lis)}</ol></details>')
         body.append(f"""
 <section id="{c['id']}">
-  <h2>{e(c['title'])}</h2>
+  <h2><span class="hi">{e(c['title'])}</span></h2>
   <p class="stats">{stats}</p>
   <p>{e(c['summary'])}</p>
   <p class="start"><a href="{REPO}/tree/main/{c['folder']}#readme">Set up and start the {e(c['title'])} course</a></p>
@@ -90,34 +90,43 @@ def render(courses):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Data</title>
 <meta name="description" content="Free, hands-on courses for the terminal, dbt and Airflow. You write the code, a checker runs it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <style>
-:root {{ --bg:#fdfcf9; --fg:#1c1b19; --muted:#6b6862; --line:#e6e2da; --accent:#7c3aed; --ex:#2f6fdb; --card:#fff; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --bg:#16151a; --fg:#ecebe8; --muted:#a19d96; --line:#2d2b33; --accent:#a78bfa; --ex:#7aa7f0; --card:#1d1c22; }} }}
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root {{ --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28); --blue:#2f6fdb;
+  --hand:'Architects Daughter',cursive; --sketch:255px 15px 225px 15px/15px 225px 15px 255px; color-scheme:light; }}
 * {{ box-sizing:border-box; }}
-body {{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }}
+body {{ margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }}
 main {{ max-width:820px; margin:0 auto; padding:48px 16px 80px; }}
-h1 {{ font-size:2.2rem; margin:0 0 8px; }}
-h2 {{ font-size:1.6rem; margin:56px 0 4px; }}
-a {{ color:var(--accent); }}
-.lede {{ color:var(--muted); font-size:1.1rem; margin:0 0 24px; }}
-nav {{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px; }}
-nav a {{ text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 14px; background:var(--card); }}
-.stats {{ color:var(--muted); margin:0; font-variant-numeric:tabular-nums; }}
-.start a {{ font-weight:600; }}
-details {{ border:1px solid var(--line); border-radius:10px; background:var(--card); margin:10px 0; padding:4px 16px; }}
-summary {{ cursor:pointer; font-weight:600; padding:8px 0; }}
-.count {{ color:var(--muted); font-weight:400; font-size:.9em; margin-left:6px; }}
+h1, h2, nav, summary, .start, .tag, footer {{ font-family:var(--hand); }}
+h1 {{ font-size:3rem; line-height:1.1; margin:0 0 12px; font-weight:400; }}
+h2 {{ font-size:2.1rem; margin:64px 0 4px; font-weight:400; }}
+.hi {{ background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }}
+a {{ color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }}
+a:hover {{ color:var(--violet); }}
+.lede {{ color:var(--grey); font-size:1.1rem; margin:0 0 20px; max-width:62ch; }}
+.hero {{ display:block; width:100%; height:auto; margin:8px 0 24px; }}
+nav {{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px; font-size:1.15rem; }}
+nav a {{ text-decoration:none; border:2px solid var(--ink); border-radius:var(--sketch); padding:2px 16px; }}
+.stats {{ color:var(--grey); margin:0; font-variant-numeric:tabular-nums; }}
+.start {{ font-size:1.2rem; }}
+details {{ border:2px solid var(--ink); border-radius:var(--sketch); margin:14px 0; padding:4px 18px; }}
+summary {{ cursor:pointer; padding:8px 0; font-size:1.2rem; }}
+.count {{ color:var(--grey); font-size:.9em; margin-left:6px; }}
 ol {{ margin:0 0 12px; padding-left:1.6em; }}
 li {{ margin:4px 0; }}
-.tag {{ font-size:.75rem; border:1px solid var(--line); border-radius:4px; padding:0 6px; color:var(--muted); white-space:nowrap; }}
-.tag.exercise {{ color:var(--ex); border-color:currentColor; }}
-footer {{ margin-top:64px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }}
+.tag {{ font-size:.85rem; border:1.5px solid var(--grey); border-radius:var(--sketch); padding:0 8px; color:var(--grey); white-space:nowrap; }}
+.tag.exercise {{ color:var(--blue); border-color:currentColor; }}
+footer {{ margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }}
 </style>
 </head>
 <body>
 <main>
-  <h1>Learn Data</h1>
+  <h1><span class="hi">Learn Data</span></h1>
   <p class="lede">Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes. Take them in order: {total} lessons and exercises in all.</p>
+  <img class="hero" src="assets/hero.webp" width="1600" height="820" alt="A stick figure points at three boxes in order: terminal (25 exercises, highlighted, start here), dbt (34 exercises) and airflow (32 exercises). Below, a loop: write code, run check, pass; a blue arrow goes from run check back to write code labelled fail? fix it.">
   <nav>{''.join(nav)}<a href="{REPO}">GitHub</a></nav>
   {''.join(body)}
   <footer>
