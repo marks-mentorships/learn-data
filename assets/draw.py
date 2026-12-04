@@ -1,13 +1,12 @@
-"""Render assets/hero.png in the draw-like-me style.
+"""Render the site drawings in the draw-like-me style: `hero` (page hero) or `og` (link preview, 1.9:1).
 
 Run from a folder that has roughjs@4.6.6 and @fontsource/architects-daughter@5.0.13 in node_modules:
-    uv run --with playwright python3 /path/to/learn-data/assets/hero.py /path/to/learn-data/assets/hero.png
+    uv run --with playwright python3 /path/to/learn-data/assets/draw.py hero hero.png   (then save as assets/hero.webp; og goes to assets/og.png at 1200x630)
 """
 import base64, sys
 from playwright.sync_api import sync_playwright
 
-W, H = 1600, 820
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'hero.png'
+NAME, OUT = sys.argv[1], sys.argv[2]
 
 rough = open('node_modules/roughjs/bundled/rough.js').read()
 font = base64.b64encode(open('node_modules/@fontsource/architects-daughter/files/architects-daughter-latin-400-normal.woff2', 'rb').read()).decode()
@@ -55,10 +54,10 @@ function person(cx,gy,o={}){
 }
 """
 
-# ---- drawing ----
-# Top: the three courses in order (real exercise counts), the start highlighted.
+# ---- drawings ----
+# hero: top, the three courses in order (real exercise counts), the start highlighted.
 # Bottom: the loop every exercise runs: write code, run the check, fix until it passes.
-drawing = """
+hero = """
 const bw=320, bh=170, by=90, xs=[440,840,1240];
 const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
@@ -75,10 +74,32 @@ arrow([[1215,ly-20],[1270,ly-34],[1325,ly-20]],{strokeWidth:2.6});
 arrow([[1055,ly+30],[960,ly+130],[680,ly+120],[575,ly+30]],{strokeWidth:3,stroke:BLUE});
 text('fail? fix it',815,ly+190,46);
 
-person(200,790,{pose:'point',look:1,mood:'happy',s:0.9,to:[450,300]});
+person(200,790,{pose:'point',look:1,mood:'happy',s:0.9,to:[430,200]});
 signature();
 """
-# ---- drawing ----
+
+# og: sandwich cover. Top, the courses in order; middle, the title; bottom, the check loop.
+og = """
+const bw=360, bh=160, by=80, xs=[340,820,1300];
+const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises']];
+highlight(xs[0]-14,by-12,bw+28,bh+24);
+courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+80,72);text(c,xs[i]+bw/2,by+134,44);});
+arrow([[xs[0]+bw+8,by+bh/2],[xs[1]-50,by+bh/2-16],[xs[1]-8,by+bh/2]],{strokeWidth:2.8});
+arrow([[xs[1]+bw+8,by+bh/2],[xs[2]-50,by+bh/2-16],[xs[2]-8,by+bh/2]],{strokeWidth:2.8});
+text('learn data',1000,480,140);
+text('free, hands-on courses that run in your terminal',1000,580,56);
+const ly=790;
+text('write code',600,ly,66); text('run check',1090,ly,66); text('pass',1500,ly,72);
+ell(1500,ly-22,220,120,{strokeWidth:2.8});
+arrow([[780,ly-22],[845,ly-38],[905,ly-22]],{strokeWidth:2.8});
+arrow([[1255,ly-22],[1320,ly-36],[1380,ly-22]],{strokeWidth:2.8});
+arrow([[1090,ly+34],[990,ly+130],[700,ly+120],[600,ly+34]],{strokeWidth:3.2,stroke:BLUE});
+text('fail? fix it',845,ly+195,50);
+signature();
+"""
+DRAWINGS = {'hero': (1600, 820, hero), 'og': (2000, 1050, og)}
+W, H, drawing = DRAWINGS[NAME]
+# ---- drawings ----
 
 html = f"""<style>@font-face{{font-family:hand;src:url(data:font/woff2;base64,{font})}}
 body{{margin:0}} svg{{display:block;background:#fff}} text{{font-family:hand}}</style>

@@ -15,6 +15,7 @@ import yaml
 
 ROOT = Path(__file__).parent
 REPO = "https://github.com/marks-mentorships/learn-data"
+SITE = "https://marks-mentorships.github.io/learn-data"
 # Learning order: terminal first, then dbt, then Airflow.
 COURSES = [
     ("terminal", "Terminal", "Get comfortable in the shell: navigate, files, pipes, PATH, Git and SSH. Mac or Windows (WSL)."),
@@ -90,6 +91,15 @@ def render(courses):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Data</title>
 <meta name="description" content="Free, hands-on courses for the terminal, dbt and Airflow. You write the code, a checker runs it.">
+<meta property="og:title" content="Learn Data">
+<meta property="og:description" content="Free, hands-on courses for the terminal, dbt and Airflow. You write the code, a checker runs it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learn data: terminal, dbt and airflow courses in order, and the write code, run check, pass loop.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
