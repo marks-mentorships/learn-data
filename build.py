@@ -121,7 +121,7 @@ footer {{ margin-top:64px; color:var(--muted); font-size:.9rem; border-top:1px s
   <nav>{''.join(nav)}<a href="{REPO}">GitHub</a></nav>
   {''.join(body)}
   <footer>
-    By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Airflow course co-written with Vu Trinh.
+    By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Airflow course and course engine co-written with Vu Trinh.
     Code is MIT, lessons and drawings are CC BY 4.0. See <a href="{REPO}">the repo</a>.
   </footer>
 </main>
