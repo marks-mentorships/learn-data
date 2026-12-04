@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 48px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+    h1, h2, h3 { margin-top: 2em; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #f0f0f0; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 4px solid #ccc; margin: 0; padding: 4px 16px; color: #555; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+
+<body>
+<h1>Incremental models on Snowflake</h1>
+<p>On Snowflake the default incremental strategy is <code>merge</code>. You need a <code>unique_key</code>.</p>
+<pre><code>{{ config(
+    materialized='incremental',
+    unique_key='order_id',
+    incremental_strategy='merge',
+    cluster_by=['order_date']
+) }}
+select * from {{ ref('stg_orders') }}
+{% if is_incremental() %}
+where updated_at &gt; (select max(updated_at) from {{ this }})
+{% endif %}</code></pre>
+<h2>Pick a strategy</h2>
+<ul>
+<li><code>merge</code> — updates and inserts by key. Safe default.</li>
+<li><code>delete+insert</code> — faster on big batches with many updates.</li>
+<li><code>append</code> — insert only. Cheapest, but duplicates if you re-run.</li>
+<li><code>microbatch</code> — processes one time window per batch, easy backfills.</li>
+</ul>
+<p><code>cluster_by</code> helps pruning on very large tables. Skip it on small ones.</p>
+<link rel="stylesheet" href="../../../assets/ask.css">
+<script src="../../../assets/ask.js"></script>
+</body>
+
+</html>

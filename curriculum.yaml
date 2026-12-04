@@ -1902,3 +1902,108 @@ courses:
       title: Observability
       type: lesson
       file: airflow/lessons/observability.html
+- id: snowflake
+  title: Snowflake
+  summary: 'Demo course. Learn the Snowflake cloud data warehouse: architecture, warehouses and credits, roles, loading data, Time Travel and clones.'
+  folder: snowflake
+  stages:
+  - id: stage_0_basics
+    title: Stage 0 — Snowflake Basics
+    items:
+    - id: what_is_snowflake
+      title: What is Snowflake?
+      type: lesson
+      file: snowflake/lessons/stage0/what_is_snowflake.html
+    - id: architecture
+      title: Snowflake architecture
+      type: lesson
+      file: snowflake/lessons/stage0/architecture.html
+    - id: warehouses_credits
+      title: Warehouses and credits
+      type: lesson
+      file: snowflake/lessons/stage0/warehouses_credits.html
+  - id: stage_1_working
+    title: Stage 1 — Working in Snowflake
+    items:
+    - id: roles_rbac
+      title: Databases, schemas and roles
+      type: lesson
+      file: snowflake/lessons/stage1/roles_rbac.html
+    - id: loading_data
+      title: 'Loading data: stages and COPY INTO'
+      type: lesson
+      file: snowflake/lessons/stage1/loading_data.html
+    - id: time_travel_clone
+      title: Time Travel and zero-copy clone
+      type: lesson
+      file: snowflake/lessons/stage1/time_travel_clone.html
+- id: dbt-snowflake
+  title: dbt + Snowflake
+  summary: 'Demo course. Run dbt on Snowflake: profiles and auth, warehouse per model, Snowflake materializations, incremental merge and CI with clones.'
+  folder: dbt-snowflake
+  stages:
+  - id: stage_0_connect
+    title: Stage 0 — Connect dbt to Snowflake
+    items:
+    - id: install_profile
+      title: Install dbt-snowflake and profiles.yml
+      type: lesson
+      file: dbt-snowflake/lessons/stage0/install_profile.html
+    - id: auth_roles
+      title: Auth and roles for dbt
+      type: lesson
+      file: dbt-snowflake/lessons/stage0/auth_roles.html
+    - id: warehouse_per_model
+      title: Warehouse size per model
+      type: lesson
+      file: dbt-snowflake/lessons/stage0/warehouse_per_model.html
+  - id: stage_1_features
+    title: Stage 1 — Snowflake Features in dbt
+    items:
+    - id: materializations_snowflake
+      title: Materializations on Snowflake
+      type: lesson
+      file: dbt-snowflake/lessons/stage1/materializations_snowflake.html
+    - id: incremental_snowflake
+      title: Incremental models on Snowflake
+      type: lesson
+      file: dbt-snowflake/lessons/stage1/incremental_snowflake.html
+    - id: ci_clone
+      title: CI with zero-copy clone
+      type: lesson
+      file: dbt-snowflake/lessons/stage1/ci_clone.html
+- id: ai-agents
+  title: Working with AI Agents
+  summary: 'Demo course. Use AI coding agents for data work: context and rules, tools and MCP, building dbt models with an agent, and checking its output.'
+  folder: ai-agents
+  stages:
+  - id: stage_0_basics
+    title: Stage 0 — Agent Basics
+    items:
+    - id: what_is_agent
+      title: What is an AI agent?
+      type: lesson
+      file: ai-agents/lessons/stage0/what_is_agent.html
+    - id: context_rules
+      title: Context, prompts and rules
+      type: lesson
+      file: ai-agents/lessons/stage0/context_rules.html
+    - id: tools_mcp
+      title: Tools and MCP
+      type: lesson
+      file: ai-agents/lessons/stage0/tools_mcp.html
+  - id: stage_1_data_work
+    title: Stage 1 — Agents for Data Work
+    items:
+    - id: agent_dbt_snowflake
+      title: Build a dbt model with an agent
+      type: lesson
+      file: ai-agents/lessons/stage1/agent_dbt_snowflake.html
+    - id: verify_output
+      title: Verify what the agent made
+      type: lesson
+      file: ai-agents/lessons/stage1/verify_output.html
+    - id: safety
+      title: Safety and good habits
+      type: lesson
+      file: ai-agents/lessons/stage1/safety.html

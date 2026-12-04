@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 48px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+    h1, h2, h3 { margin-top: 2em; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #f0f0f0; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 4px solid #ccc; margin: 0; padding: 4px 16px; color: #555; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+
+<body>
+<h1>Warehouse size per model</h1>
+<p>Most models run fine on XSMALL. A few heavy ones need more. dbt-snowflake lets you set the warehouse per model.</p>
+<pre><code>{{ config(
+    materialized='table',
+    snowflake_warehouse='TRANSFORM_WH_L'
+) }}
+select ...</code></pre>
+<p>Or for a whole folder in <code>dbt_project.yml</code>:</p>
+<pre><code>models:
+  my_project:
+    marts:
+      finance:
+        +snowflake_warehouse: TRANSFORM_WH_L</code></pre>
+<h2>Tag your queries</h2>
+<p>Set <code>query_tag</code> so you can find dbt cost in <code>query_history</code>:</p>
+<pre><code>models:
+  my_project:
+    +query_tag: dbt_my_project</code></pre>
+<link rel="stylesheet" href="../../../assets/ask.css">
+<script src="../../../assets/ask.js"></script>
+</body>
+
+</html>

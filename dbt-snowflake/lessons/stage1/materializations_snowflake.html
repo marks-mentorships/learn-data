@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 48px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.6; }
+    h1, h2, h3 { margin-top: 2em; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #f0f0f0; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 4px solid #ccc; margin: 0; padding: 4px 16px; color: #555; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+
+<body>
+<h1>Materializations on Snowflake</h1>
+<p>The usual dbt materializations work, plus some Snowflake extras.</p>
+<table>
+<tr><th>Config</th><th>What you get</th></tr>
+<tr><td><code>materialized='view'</code></td><td>A view. Free to build, cost paid at query time.</td></tr>
+<tr><td><code>materialized='table'</code></td><td>A <strong>transient</strong> table by default: no Fail-safe, cheaper storage.</td></tr>
+<tr><td><code>transient=false</code></td><td>A permanent table with Fail-safe, for data you cannot rebuild.</td></tr>
+<tr><td><code>materialized='dynamic_table'</code></td><td>Snowflake keeps it fresh on a <code>target_lag</code>, no scheduler needed.</td></tr>
+</table>
+<pre><code>{{ config(
+    materialized='dynamic_table',
+    snowflake_warehouse='TRANSFORM_WH',
+    target_lag='15 minutes'
+) }}
+select customer_id, sum(amount) as revenue
+from {{ ref('stg_orders') }}
+group by 1</code></pre>
+<link rel="stylesheet" href="../../../assets/ask.css">
+<script src="../../../assets/ask.js"></script>
+</body>
+
+</html>
