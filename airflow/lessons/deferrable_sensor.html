@@ -238,5 +238,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Provider version too old</strong>, not all sensor versions support <code>deferrable=True</code>. Upgrade <code>apache-airflow-providers-standard</code> if you get an <code>AttributeError</code>.</li>
 <li><strong>Using <code>deferrable=True</code> for very short waits</strong>, the overhead of serialising, deferring, and resuming isn't worth it for a sensor that will succeed in under 30 seconds. Use <code>mode="poke"</code> for short waits.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

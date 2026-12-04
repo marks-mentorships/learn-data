@@ -226,5 +226,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Global parallelism is a hard ceiling</strong> , even if your DAG's limits allow 20 tasks, if <code>AIRFLOW__CORE__PARALLELISM=16</code>, only 16 run globally. Your DAG competes with all others.</li>
 <li><strong>Setting <code>max_active_runs</code> too high</strong> , having many concurrent runs of a heavy DAG can starve other DAGs. Balance per-DAG limits against the overall environment capacity.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

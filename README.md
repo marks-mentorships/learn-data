@@ -31,6 +31,12 @@ uv run build.py   # rewrites curriculum.yaml and index.html, and fails on any mi
 
 `index.html` is the GitHub Pages site.
 
+## Tutor
+
+A lesson link opens the lesson page. A small chat sits at the bottom right of that page and answers questions about it. Claude reads that lesson. The key stays on the server.
+
+Deploy the repo to Netlify (`netlify.toml` publishes the repo root). In Site configuration, Environment variables, add `ANTHROPIC_API_KEY`, then redeploy. Do not commit the key.
+
 ## License
 
 - Code (CLIs, verifiers, exercises, tests): [MIT](LICENSE)

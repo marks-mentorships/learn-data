@@ -230,5 +230,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>No <code>execution_timeout</code></strong>, a task that hangs indefinitely holds a worker slot forever. Always set a timeout for tasks that call external systems.</li>
 <li><strong>Exponential backoff without a ceiling</strong>, <code>retry_exponential_backoff=True</code> doubles the delay each time. If <code>retry_delay=timedelta(minutes=1)</code> and <code>retries=10</code>, the last retry waits 512 minutes. Set <code>max_retry_delay</code> to cap it.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

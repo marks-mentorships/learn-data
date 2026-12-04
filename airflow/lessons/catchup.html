@@ -219,5 +219,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Tasks are not idempotent</strong>, catchup assumes each run can be re-processed safely. If your task writes to a non-partitioned table without deduplication, re-runs corrupt the data.</li>
 <li><strong>Global default is <code>catchup=True</code></strong>, the Airflow default is <code>catchup=True</code>. Always set it explicitly so the behaviour is intentional.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

@@ -200,5 +200,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Branch task depends on XCom from upstream</strong>, the branch task must finish before Airflow knows which path to take. If it crashes, all downstream tasks are marked <code>upstream_failed</code>.</li>
 <li><strong>Forgetting to wire both branches</strong>, <code>check_quality() &gt;&gt; [load(), skip()]</code> creates edges to both branches. Without these edges, Airflow won't know that <code>load</code> and <code>skip</code> are downstream candidates.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

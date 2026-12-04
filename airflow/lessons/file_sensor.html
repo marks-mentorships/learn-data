@@ -211,5 +211,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Too-short <code>poke_interval</code></strong>, polling every second is wasteful. Use 30–60 seconds for file sensors that wait for batch data.</li>
 <li><strong><code>poke</code> mode starves the worker pool</strong>, if many poke-mode sensors run simultaneously, they consume all worker slots even though they're just waiting. Use <code>reschedule</code> when sensors might wait a long time.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

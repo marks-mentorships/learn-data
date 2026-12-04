@@ -228,5 +228,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>Callbacks run in the worker process</strong>, the callback function runs in the same worker that executed the task. Heavy operations (large file writes, slow API calls) block the worker slot.</li>
 <li><strong>Don't use <code>on_failure_callback</code> for retries</strong>, the callback fires only after the final failure, after all retries are exhausted. It does not fire on each retry attempt. Use <code>on_retry_callback</code> for per-retry logic.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

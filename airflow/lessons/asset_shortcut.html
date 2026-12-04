@@ -199,5 +199,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>No explicit <code>start_date</code></strong>, <code>@asset</code> sets a sensible default. If you need a specific <code>start_date</code>, use the full <code>@dag</code> + <code>@task(outlets=...)</code> pattern instead.</li>
 <li><strong>Asset name defaults to the function name</strong>, <code>@asset</code> creates an Asset URI based on the function name. If you need a specific URI (e.g. an S3 path), use an explicit <code>Asset("s3://...")</code> with <code>outlets</code>.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

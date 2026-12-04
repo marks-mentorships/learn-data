@@ -272,5 +272,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li><strong>All workers listening to the default queue</strong>, if you configure <code>queue="gpu"</code> on a task but no worker listens to that queue, the task sits in the broker forever.</li>
 <li><strong>Using <code>@task.virtualenv</code> for heavy dependencies</strong>, creating a virtualenv per task run has startup cost. For tasks that run frequently, prefer baking the dependency into the worker image.</li>
 </ul>
+<link rel="stylesheet" href="../../assets/ask.css">
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

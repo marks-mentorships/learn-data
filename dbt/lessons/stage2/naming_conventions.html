@@ -201,6 +201,8 @@ src.stripe.raw_payments      ──► stg__payments ──► int_order_payment
 <li><strong>Skipping the staging layer.</strong> Joining <code>source('stripe', 'raw_payments')</code> directly into a fact “saves a model” but pushes raw-shape concerns (cents, weird types, vendor column names) into business logic. Always go through a <code>stg_</code> first.</li>
 </ul>
 <p>This is the last lesson in Stage 2. Press <code>n</code> for the stage quiz.</p>
+<link rel="stylesheet" href="../../../assets/ask.css">
+<script src="../../../assets/ask.js"></script>
 </body>
 
 </html>
