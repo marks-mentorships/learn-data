@@ -38,4 +38,4 @@ uv run build.py   # rewrites curriculum.yaml and index.html, and fails on any mi
 
 ## Credits
 
-Written by [Mark Pham](https://github.com/MarkPhamm). The Airflow course was co-written with Vu Trinh.
+Written by [Mark Pham](https://github.com/MarkPhamm). The Airflow course and the shared course engine (the CLI and verifiers every course runs on) were co-written with Vu Trinh.
