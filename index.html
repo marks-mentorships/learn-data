@@ -57,9 +57,9 @@ footer { margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dash
 <body>
 <main>
   <h1><span class="hi">Learn Data</span></h1>
-  <p class="lede">Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes. Take them in order: 144 lessons and exercises in all.</p>
+  <p class="lede">Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes. Take them in order: 138 lessons and exercises in all.</p>
   <img class="hero" src="assets/hero.webp" width="1600" height="820" alt="A stick figure points at three boxes in order: terminal (25 exercises, highlighted, start here), dbt (34 exercises) and airflow (32 exercises). Below, a loop: write code, run check, pass; a blue arrow goes from run check back to write code labelled fail? fix it.">
-  <nav><a href="#terminal">Terminal</a><a href="#dbt">dbt</a><a href="#airflow">Airflow</a><a href="#snowflake">Snowflake</a><a href="#dbt-snowflake">dbt + Snowflake</a><a href="#ai-agents">Working with AI Agents</a><a href="#submit">Submit project</a><a href="https://github.com/marks-mentorships/learn-data">GitHub</a></nav>
+  <nav><a href="#terminal">Terminal</a><a href="#dbt">dbt</a><a href="#airflow">Airflow</a><a href="#snowflake">Snowflake</a><a href="#ai-agents">Working with AI Agents</a><a href="#submit">Submit project</a><a href="https://github.com/marks-mentorships/learn-data">GitHub</a></nav>
   
 <section id="terminal">
   <h2><span class="hi">Terminal</span></h2>
@@ -89,13 +89,6 @@ footer { margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dash
   <p class="start"><a href="https://github.com/marks-mentorships/learn-data/tree/main/snowflake#readme">Set up and start the Snowflake course</a></p>
   <details open><summary>Stage 0 — Snowflake Basics <span class="count">3</span></summary><ol><li><a href="snowflake/lessons/stage0/what_is_snowflake.html">What is Snowflake?</a> <span class="tag lesson">lesson</span></li><li><a href="snowflake/lessons/stage0/architecture.html">Snowflake architecture</a> <span class="tag lesson">lesson</span></li><li><a href="snowflake/lessons/stage0/warehouses_credits.html">Warehouses and credits</a> <span class="tag lesson">lesson</span></li></ol></details><details open><summary>Stage 1 — Working in Snowflake <span class="count">3</span></summary><ol><li><a href="snowflake/lessons/stage1/roles_rbac.html">Databases, schemas and roles</a> <span class="tag lesson">lesson</span></li><li><a href="snowflake/lessons/stage1/loading_data.html">Loading data: stages and COPY INTO</a> <span class="tag lesson">lesson</span></li><li><a href="snowflake/lessons/stage1/time_travel_clone.html">Time Travel and zero-copy clone</a> <span class="tag lesson">lesson</span></li></ol></details>
 </section>
-<section id="dbt-snowflake">
-  <h2><span class="hi">dbt + Snowflake</span></h2>
-  <p class="stats">2 stages · 6 lessons · 0 exercises</p>
-  <p>Demo course. Run dbt on Snowflake: profiles and auth, warehouse per model, Snowflake materializations, incremental merge and CI with clones.</p>
-  <p class="start"><a href="https://github.com/marks-mentorships/learn-data/tree/main/dbt-snowflake#readme">Set up and start the dbt + Snowflake course</a></p>
-  <details open><summary>Stage 0 — Connect dbt to Snowflake <span class="count">3</span></summary><ol><li><a href="dbt-snowflake/lessons/stage0/install_profile.html">Install dbt-snowflake and profiles.yml</a> <span class="tag lesson">lesson</span></li><li><a href="dbt-snowflake/lessons/stage0/auth_roles.html">Auth and roles for dbt</a> <span class="tag lesson">lesson</span></li><li><a href="dbt-snowflake/lessons/stage0/warehouse_per_model.html">Warehouse size per model</a> <span class="tag lesson">lesson</span></li></ol></details><details open><summary>Stage 1 — Snowflake Features in dbt <span class="count">3</span></summary><ol><li><a href="dbt-snowflake/lessons/stage1/materializations_snowflake.html">Materializations on Snowflake</a> <span class="tag lesson">lesson</span></li><li><a href="dbt-snowflake/lessons/stage1/incremental_snowflake.html">Incremental models on Snowflake</a> <span class="tag lesson">lesson</span></li><li><a href="dbt-snowflake/lessons/stage1/ci_clone.html">CI with zero-copy clone</a> <span class="tag lesson">lesson</span></li></ol></details>
-</section>
 <section id="ai-agents">
   <h2><span class="hi">Working with AI Agents</span></h2>
   <p class="stats">2 stages · 6 lessons · 0 exercises</p>
@@ -116,7 +109,7 @@ footer { margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dash
     <label for="f-course">Course</label>
     <select id="f-course" name="course" required>
       <option value="">Pick a course</option>
-      <option value="terminal">Terminal</option><option value="dbt">dbt</option><option value="airflow">Airflow</option><option value="snowflake">Snowflake</option><option value="dbt-snowflake">dbt + Snowflake</option><option value="ai-agents">Working with AI Agents</option>
+      <option value="terminal">Terminal</option><option value="dbt">dbt</option><option value="airflow">Airflow</option><option value="snowflake">Snowflake</option><option value="ai-agents">Working with AI Agents</option>
       <option value="other">Other</option>
     </select>
     <label for="f-repo">GitHub project link</label>

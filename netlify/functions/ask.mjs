@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const MODEL = "claude-haiku-5-5";
-const LESSON = /^(terminal|dbt|airflow|snowflake|dbt-snowflake|ai-agents)\/lessons\/[a-z0-9][a-z0-9_./-]*\.html$/;
+const LESSON = /^(terminal|dbt|airflow|snowflake|ai-agents)\/lessons\/[a-z0-9][a-z0-9_./-]*\.html$/;
 const QUESTION_MAX = 600;
 const HISTORY_MAX = 6;
 const LESSON_CHARS = 14000;

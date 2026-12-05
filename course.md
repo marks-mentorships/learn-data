@@ -2,7 +2,7 @@
 
 Site: https://marks-mentorships.github.io/learn-data/
 
-Take the courses in order. Terminal, dbt and Airflow are full hands-on courses with a checker. Snowflake, dbt + Snowflake and Working with AI Agents are short demo courses (reading lessons only).
+Take the courses in order. Terminal, dbt and Airflow are full hands-on courses with a checker. Snowflake and Working with AI Agents are short demo courses (reading lessons only).
 
 ## 1. Terminal (hands-on)
 
@@ -32,20 +32,7 @@ Learn the Snowflake cloud data warehouse.
   - Loading data: stages and COPY INTO
   - Time Travel and zero-copy clone
 
-## 5. dbt + Snowflake (demo)
-
-Run dbt against Snowflake.
-
-- Stage 0 — Connect dbt to Snowflake
-  - Install dbt-snowflake and profiles.yml
-  - Auth and roles for dbt
-  - Warehouse size per model
-- Stage 1 — Snowflake Features in dbt
-  - Materializations on Snowflake
-  - Incremental models on Snowflake
-  - CI with zero-copy clone
-
-## 6. Working with AI Agents (demo)
+## 5. Working with AI Agents (demo)
 
 Use AI coding agents for data work.
 

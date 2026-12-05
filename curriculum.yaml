@@ -1937,41 +1937,6 @@ courses:
       title: Time Travel and zero-copy clone
       type: lesson
       file: snowflake/lessons/stage1/time_travel_clone.html
-- id: dbt-snowflake
-  title: dbt + Snowflake
-  summary: 'Demo course. Run dbt on Snowflake: profiles and auth, warehouse per model, Snowflake materializations, incremental merge and CI with clones.'
-  folder: dbt-snowflake
-  stages:
-  - id: stage_0_connect
-    title: Stage 0 — Connect dbt to Snowflake
-    items:
-    - id: install_profile
-      title: Install dbt-snowflake and profiles.yml
-      type: lesson
-      file: dbt-snowflake/lessons/stage0/install_profile.html
-    - id: auth_roles
-      title: Auth and roles for dbt
-      type: lesson
-      file: dbt-snowflake/lessons/stage0/auth_roles.html
-    - id: warehouse_per_model
-      title: Warehouse size per model
-      type: lesson
-      file: dbt-snowflake/lessons/stage0/warehouse_per_model.html
-  - id: stage_1_features
-    title: Stage 1 — Snowflake Features in dbt
-    items:
-    - id: materializations_snowflake
-      title: Materializations on Snowflake
-      type: lesson
-      file: dbt-snowflake/lessons/stage1/materializations_snowflake.html
-    - id: incremental_snowflake
-      title: Incremental models on Snowflake
-      type: lesson
-      file: dbt-snowflake/lessons/stage1/incremental_snowflake.html
-    - id: ci_clone
-      title: CI with zero-copy clone
-      type: lesson
-      file: dbt-snowflake/lessons/stage1/ci_clone.html
 - id: ai-agents
   title: Working with AI Agents
   summary: 'Demo course. Use AI coding agents for data work: context and rules, tools and MCP, building dbt models with an agent, and checking its output.'

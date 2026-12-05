@@ -4,4 +4,4 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["terminal/lessons/**/*.html", "dbt/lessons/**/*.html", "airflow/lessons/**/*.html", "snowflake/lessons/**/*.html", "dbt-snowflake/lessons/**/*.html", "ai-agents/lessons/**/*.html"]
+  included_files = ["terminal/lessons/**/*.html", "dbt/lessons/**/*.html", "airflow/lessons/**/*.html", "snowflake/lessons/**/*.html", "ai-agents/lessons/**/*.html"]

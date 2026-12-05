@@ -22,7 +22,6 @@ COURSES = [
     ("dbt", "dbt", "Build a dbt project on DuckDB from your first model to tests, snapshots, macros and production patterns."),
     ("airflow", "Airflow", "Write Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic tasks and custom operators."),
     ("snowflake", "Snowflake", "Demo course. Learn the Snowflake cloud data warehouse: architecture, warehouses and credits, roles, loading data, Time Travel and clones."),
-    ("dbt-snowflake", "dbt + Snowflake", "Demo course. Run dbt on Snowflake: profiles and auth, warehouse per model, Snowflake materializations, incremental merge and CI with clones."),
     ("ai-agents", "Working with AI Agents", "Demo course. Use AI coding agents for data work: context and rules, tools and MCP, building dbt models with an agent, and checking its output."),
 ]
 PATH_KEYS = ("file", "lesson", "exercise", "original", "test", "hints", "quiz")
