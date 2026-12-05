@@ -13,7 +13,7 @@ A course with lessons, exercises, hints, quizzes and a checker, taken through th
 _Avoid_: Real course, hands-on course
 
 **Demo course**:
-A course with reading lessons only and no exercises or checker. Being retired: every course becomes a full course or is removed.
+A course with reading lessons only and no exercises or checker. None remain.
 _Avoid_: Lite course, preview course
 
 **Stage**:

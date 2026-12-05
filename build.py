@@ -16,13 +16,13 @@ import yaml
 ROOT = Path(__file__).parent
 REPO = "https://github.com/marks-mentorships/learn-data"
 SITE = "https://marks-mentorships.github.io/learn-data"
-# Learning order: terminal first, then dbt, then Airflow.
+# Learning order: terminal first, then dbt, Airflow, Snowflake and AI agents.
 COURSES = [
     ("terminal", "Terminal", "Get comfortable in the shell: navigate, files, pipes, PATH, Git and SSH. Mac or Windows (WSL)."),
     ("dbt", "dbt", "Build a dbt project on DuckDB from your first model to tests, snapshots, macros and production patterns."),
     ("airflow", "Airflow", "Write Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic tasks and custom operators."),
-    ("snowflake", "Snowflake", "Demo course. Learn the Snowflake cloud data warehouse: architecture, warehouses and credits, roles, loading data, Time Travel and clones."),
-    ("ai-agents", "Working with AI Agents", "Demo course. Use AI coding agents for data work: context and rules, tools and MCP, building dbt models with an agent, and checking its output."),
+    ("snowflake", "Snowflake", "Learn the Snowflake cloud data warehouse on your own trial account: architecture, workspaces, warehouses, credits and cost guardrails, and query history."),
+    ("ai-agents", "Working with AI Agents", "Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to structured output."),
 ]
 PATH_KEYS = ("file", "lesson", "exercise", "original", "test", "hints", "quiz")
 
@@ -92,15 +92,15 @@ def render(courses):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Data</title>
-<meta name="description" content="Free, hands-on courses for the terminal, dbt and Airflow. You write the code, a checker runs it.">
+<meta name="description" content="Free, hands-on courses for the terminal, dbt, Airflow, Snowflake and AI agents. You write the code, a checker runs it.">
 <meta property="og:title" content="Learn Data">
-<meta property="og:description" content="Free, hands-on courses for the terminal, dbt and Airflow. You write the code, a checker runs it.">
+<meta property="og:description" content="Free, hands-on courses for the terminal, dbt, Airflow, Snowflake and AI agents. You write the code, a checker runs it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/">
 <meta property="og:image" content="{SITE}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Learn data: terminal, dbt and airflow courses in order, and the write code, run check, pass loop.">
+<meta property="og:image:alt" content="Learn data: terminal (25 exercises), dbt (34), airflow (32), snowflake (7) and ai agents (3) courses in order, and the write code, run check, pass loop.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@ footer {{ margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px das
 <main>
   <h1><span class="hi">Learn Data</span></h1>
   <p class="lede">Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes. Take them in order: {total} lessons and exercises in all.</p>
-  <img class="hero" src="assets/hero.webp" width="1600" height="820" alt="A stick figure points at three boxes in order: terminal (25 exercises, highlighted, start here), dbt (34 exercises) and airflow (32 exercises). Below, a loop: write code, run check, pass; a blue arrow goes from run check back to write code labelled fail? fix it.">
+  <img class="hero" src="assets/hero.webp" width="1600" height="820" alt="A stick figure points at five boxes in order: terminal (25 exercises, highlighted, start here), dbt (34 exercises), airflow (32 exercises), snowflake (7 exercises) and ai agents (3 exercises). Below, a loop: write code, run check, pass; a blue arrow goes from run check back to write code labelled fail? fix it.">
   <nav>{''.join(nav)}<a href="#submit">Submit project</a><a href="{REPO}">GitHub</a></nav>
   {''.join(body)}
 <section id="submit">

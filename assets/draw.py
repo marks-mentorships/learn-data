@@ -55,15 +55,14 @@ function person(cx,gy,o={}){
 """
 
 # ---- drawings ----
-# hero: top, the three courses in order (real exercise counts), the start highlighted.
+# hero: top, the five courses in order (real exercise counts from the built curriculum), the start highlighted.
 # Bottom: the loop every exercise runs: write code, run the check, fix until it passes.
 hero = """
-const bw=320, bh=170, by=90, xs=[440,840,1240];
-const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises']];
+const bw=250, bh=160, by=70, xs=[0,1,2,3,4].map(i=>35+i*320);
+const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','7 exercises'],['ai agents','3 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
-courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+82,70);text(c,xs[i]+bw/2,by+140,44);});
-arrow([[xs[0]+bw+8,by+bh/2],[xs[1]-40,by+bh/2-14],[xs[1]-8,by+bh/2]],{strokeWidth:2.6});
-arrow([[xs[1]+bw+8,by+bh/2],[xs[2]-40,by+bh/2-14],[xs[2]-8,by+bh/2]],{strokeWidth:2.6});
+courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+74,44);text(c,xs[i]+bw/2,by+130,36);});
+for(let i=0;i<4;i++)arrow([[xs[i]+bw+6,by+bh/2],[xs[i]+bw+34,by+bh/2-12],[xs[i+1]-8,by+bh/2]],{strokeWidth:2.6});
 text('start here',xs[0]+bw/2,by+bh+62,46);
 
 const ly=560;
@@ -74,18 +73,17 @@ arrow([[1215,ly-20],[1270,ly-34],[1325,ly-20]],{strokeWidth:2.6});
 arrow([[1055,ly+30],[960,ly+130],[680,ly+120],[575,ly+30]],{strokeWidth:3,stroke:BLUE});
 text('fail? fix it',815,ly+190,46);
 
-person(200,790,{pose:'point',look:1,mood:'happy',s:0.9,to:[430,200]});
+person(170,790,{pose:'point',look:1,mood:'happy',s:0.6,to:[330,320]});
 signature();
 """
 
 # og: sandwich cover. Top, the courses in order; middle, the title; bottom, the check loop.
 og = """
-const bw=360, bh=160, by=80, xs=[340,820,1300];
-const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises']];
+const bw=330, bh=150, by=80, xs=[0,1,2,3,4].map(i=>35+i*400);
+const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','7 exercises'],['ai agents','3 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
-courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+80,72);text(c,xs[i]+bw/2,by+134,44);});
-arrow([[xs[0]+bw+8,by+bh/2],[xs[1]-50,by+bh/2-16],[xs[1]-8,by+bh/2]],{strokeWidth:2.8});
-arrow([[xs[1]+bw+8,by+bh/2],[xs[2]-50,by+bh/2-16],[xs[2]-8,by+bh/2]],{strokeWidth:2.8});
+courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+72,62);text(c,xs[i]+bw/2,by+124,40);});
+for(let i=0;i<4;i++)arrow([[xs[i]+bw+6,by+bh/2],[xs[i]+bw+36,by+bh/2-14],[xs[i+1]-8,by+bh/2]],{strokeWidth:2.8});
 text('learn data',1000,480,140);
 text('free, hands-on courses that run in your terminal',1000,580,56);
 const ly=790;

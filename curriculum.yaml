@@ -1904,11 +1904,11 @@ courses:
       file: airflow/lessons/observability.html
 - id: snowflake
   title: Snowflake
-  summary: 'Demo course. Learn the Snowflake cloud data warehouse: architecture, warehouses and credits, roles, loading data, Time Travel and clones.'
+  summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, workspaces, warehouses, credits and cost guardrails, and query history.'
   folder: snowflake
   stages:
-  - id: stage_0_basics
-    title: Stage 0 — Snowflake Basics
+  - id: stage_0_orientation
+    title: Stage 0 — Orientation
     items:
     - id: what_is_snowflake
       title: What is Snowflake?
@@ -1918,57 +1918,309 @@ courses:
       title: Snowflake architecture
       type: lesson
       file: snowflake/lessons/stage0/architecture.html
+    - id: sign_up
+      title: Sign up and connect
+      type: lesson
+      file: snowflake/lessons/stage0/sign_up.html
+    - id: connect
+      title: Connect to your account
+      type: exercise
+      lesson: snowflake/lessons/stage0/sign_up.html
+      exercise: snowflake/exercises/stage0/connect.sql
+      original: snowflake/originals/stage0/connect.sql
+      hints: snowflake/hints/stage0/connect.md
+      quiz: snowflake/quiz/stage0.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: connection_ok
+        - type: run_file
+        - type: last_result
+          columns:
+          - USER_NAME
+          - ROLE_NAME
+          - WAREHOUSE_NAME
+          min_rows: 1
+    - id: course_setup
+      title: Create the course objects
+      type: exercise
+      lesson: snowflake/lessons/stage0/architecture.html
+      exercise: snowflake/exercises/stage0/course_setup.sql
+      original: snowflake/originals/stage0/course_setup.sql
+      hints: snowflake/hints/stage0/course_setup.md
+      quiz: snowflake/quiz/stage0.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH
+          column: size
+          expected: X-Small
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH
+          column: auto_suspend
+          expected: '60'
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH
+          column: resource_monitor
+          expected: LEARN_MONITOR
+        - type: object_exists
+          show: DATABASES
+          name: LEARN_SNOWFLAKE
+        - type: object_exists
+          show: SCHEMAS
+          name: WORK
+          in: DATABASE LEARN_SNOWFLAKE
+        - type: object_exists
+          show: ROLES
+          name: LEARN_ROLE
+        - type: object_property
+          show: RESOURCE MONITORS
+          name: LEARN_MONITOR
+          column: credit_quota
+          expected: '10.00'
+    - id: workspaces
+      title: Workspaces
+      type: lesson
+      file: snowflake/lessons/stage0/workspaces.html
+    - id: course_workspace
+      title: Create the course workspace
+      type: exercise
+      lesson: snowflake/lessons/stage0/workspaces.html
+      exercise: snowflake/exercises/stage0/course_workspace.sql
+      original: snowflake/originals/stage0/course_workspace.sql
+      hints: snowflake/hints/stage0/course_workspace.md
+      quiz: snowflake/quiz/stage0.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: WORKSPACES
+          name: COURSE_WS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: workspace_file_exists
+          workspace: LEARN_SNOWFLAKE.WORK.COURSE_WS
+          path: hello.sql
+  - id: stage_1_compute_cost
+    title: Stage 1 — Compute and cost
+    items:
     - id: warehouses_credits
       title: Warehouses and credits
       type: lesson
-      file: snowflake/lessons/stage0/warehouses_credits.html
-  - id: stage_1_working
-    title: Stage 1 — Working in Snowflake
-    items:
-    - id: roles_rbac
-      title: Databases, schemas and roles
+      file: snowflake/lessons/stage1/warehouses_credits.html
+    - id: warehouse_sizing
+      title: Size a warehouse
+      type: exercise
+      lesson: snowflake/lessons/stage1/warehouses_credits.html
+      exercise: snowflake/exercises/stage1/warehouse_sizing.sql
+      original: snowflake/originals/stage1/warehouse_sizing.sql
+      hints: snowflake/hints/stage1/warehouse_sizing.md
+      quiz: snowflake/quiz/stage1.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: size
+          expected: Small
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: auto_suspend
+          expected: '60'
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: auto_resume
+          expected: 'true'
+    - id: multi_cluster
+      title: Multi-cluster warehouses
       type: lesson
-      file: snowflake/lessons/stage1/roles_rbac.html
-    - id: loading_data
-      title: 'Loading data: stages and COPY INTO'
+      file: snowflake/lessons/stage1/multi_cluster.html
+    - id: multi_cluster_wh
+      title: Make the warehouse multi-cluster
+      type: exercise
+      lesson: snowflake/lessons/stage1/multi_cluster.html
+      exercise: snowflake/exercises/stage1/multi_cluster_wh.sql
+      original: snowflake/originals/stage1/multi_cluster_wh.sql
+      hints: snowflake/hints/stage1/multi_cluster_wh.md
+      quiz: snowflake/quiz/stage1.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: min_cluster_count
+          expected: '1'
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: max_cluster_count
+          expected: '3'
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: scaling_policy
+          expected: ECONOMY
+    - id: cost_guardrails
+      title: Add cost guardrails
+      type: exercise
+      lesson: snowflake/lessons/stage1/warehouses_credits.html
+      exercise: snowflake/exercises/stage1/cost_guardrails.sql
+      original: snowflake/originals/stage1/cost_guardrails.sql
+      hints: snowflake/hints/stage1/cost_guardrails.md
+      quiz: snowflake/quiz/stage1.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: WAREHOUSES
+          name: LEARN_WH_LOAD
+          column: resource_monitor
+          expected: LEARN_MONITOR
+        - type: query_value
+          name: LEARN_WH_LOAD STATEMENT_TIMEOUT_IN_SECONDS = 600
+          sql: SHOW PARAMETERS LIKE 'STATEMENT_TIMEOUT_IN_SECONDS' IN WAREHOUSE LEARN_WH_LOAD; SELECT "value" FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
+          expected: '600'
+    - id: query_history
+      title: Query history
       type: lesson
-      file: snowflake/lessons/stage1/loading_data.html
-    - id: time_travel_clone
-      title: Time Travel and zero-copy clone
-      type: lesson
-      file: snowflake/lessons/stage1/time_travel_clone.html
+      file: snowflake/lessons/stage1/query_history.html
+    - id: query_history_top
+      title: Find the slowest queries
+      type: exercise
+      lesson: snowflake/lessons/stage1/query_history.html
+      exercise: snowflake/exercises/stage1/query_history_top.sql
+      original: snowflake/originals/stage1/query_history_top.sql
+      hints: snowflake/hints/stage1/query_history_top.md
+      quiz: snowflake/quiz/stage1.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - QUERY_ID
+          - WAREHOUSE_NAME
+          - TOTAL_ELAPSED_TIME
+          min_rows: 1
 - id: ai-agents
   title: Working with AI Agents
-  summary: 'Demo course. Use AI coding agents for data work: context and rules, tools and MCP, building dbt models with an agent, and checking its output.'
+  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to structured output.'
   folder: ai-agents
   stages:
-  - id: stage_0_basics
-    title: Stage 0 — Agent Basics
+  - id: stage_0_orientation
+    title: Stage 0 — Working with agents
     items:
     - id: what_is_agent
       title: What is an AI agent?
       type: lesson
       file: ai-agents/lessons/stage0/what_is_agent.html
+      quiz: ai-agents/quiz/stage0.yaml
     - id: context_rules
       title: Context, prompts and rules
       type: lesson
       file: ai-agents/lessons/stage0/context_rules.html
+      quiz: ai-agents/quiz/stage0.yaml
     - id: tools_mcp
       title: Tools and MCP
       type: lesson
       file: ai-agents/lessons/stage0/tools_mcp.html
-  - id: stage_1_data_work
-    title: Stage 1 — Agents for Data Work
-    items:
+      quiz: ai-agents/quiz/stage0.yaml
     - id: agent_dbt_snowflake
       title: Build a dbt model with an agent
       type: lesson
-      file: ai-agents/lessons/stage1/agent_dbt_snowflake.html
+      file: ai-agents/lessons/stage0/agent_dbt_snowflake.html
+      quiz: ai-agents/quiz/stage0.yaml
     - id: verify_output
       title: Verify what the agent made
       type: lesson
-      file: ai-agents/lessons/stage1/verify_output.html
+      file: ai-agents/lessons/stage0/verify_output.html
+      quiz: ai-agents/quiz/stage0.yaml
     - id: safety
       title: Safety and good habits
       type: lesson
-      file: ai-agents/lessons/stage1/safety.html
+      file: ai-agents/lessons/stage0/safety.html
+      quiz: ai-agents/quiz/stage0.yaml
+    - id: cortex_code
+      title: Cortex Code in Snowflake
+      type: lesson
+      file: ai-agents/lessons/stage0/cortex_code.html
+      quiz: ai-agents/quiz/stage0.yaml
+  - id: stage_1_first_calls
+    title: Stage 1 — Your first Claude calls
+    items:
+    - id: messages_api
+      title: The Messages API
+      type: lesson
+      file: ai-agents/lessons/stage1/messages_api.html
+    - id: first_call
+      title: Your first call
+      type: exercise
+      lesson: ai-agents/lessons/stage1/messages_api.html
+      exercise: ai-agents/exercises/stage1/first_call.py
+      original: ai-agents/originals/stage1/first_call.py
+      hints: ai-agents/hints/stage1/first_call.md
+      quiz: ai-agents/quiz/stage1.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage1/test_first_call.py
+        live:
+        - call: exercises.stage1.first_call:ask
+          args:
+          - Name one Snowflake warehouse size.
+          expect:
+            non_empty: true
+    - id: system_prompt
+      title: A system prompt for SQL
+      type: exercise
+      lesson: ai-agents/lessons/stage1/messages_api.html
+      exercise: ai-agents/exercises/stage1/system_prompt.py
+      original: ai-agents/originals/stage1/system_prompt.py
+      hints: ai-agents/hints/stage1/system_prompt.md
+      quiz: ai-agents/quiz/stage1.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage1/test_system_prompt.py
+        live:
+        - call: exercises.stage1.system_prompt:ask_analyst
+          args:
+          - Count the rows in RAW_ORDERS.
+          expect:
+            startswith: SELECT
+    - id: forced_tool
+      title: Structured output with a forced tool
+      type: lesson
+      file: ai-agents/lessons/stage1/structured_output.html
+    - id: structured_output
+      title: Parse a question into fields
+      type: exercise
+      lesson: ai-agents/lessons/stage1/structured_output.html
+      exercise: ai-agents/exercises/stage1/structured_output.py
+      original: ai-agents/originals/stage1/structured_output.py
+      hints: ai-agents/hints/stage1/structured_output.md
+      quiz: ai-agents/quiz/stage1.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage1/test_structured_output.py
+        live:
+        - call: exercises.stage1.structured_output:parse_question
+          args:
+          - How many completed orders are in raw_orders?
+          expect:
+            keys:
+            - metric
+            - table
+            - filters
+            equals:
+              table: RAW_ORDERS
