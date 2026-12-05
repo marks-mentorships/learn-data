@@ -21,8 +21,8 @@ Write Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic ta
 
 ## 4. Snowflake (hands-on)
 
-Learn the Snowflake cloud data warehouse on your own trial account: architecture, workspaces, warehouses, credits and cost guardrails, and query history.
-2 stages, 14 items.
+Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, and VARIANT, FLATTEN and QUALIFY.
+5 stages, 35 items.
 
 - Stage 0 — Orientation
   - What is Snowflake?
@@ -40,11 +40,35 @@ Learn the Snowflake cloud data warehouse on your own trial account: architecture
   - Add cost guardrails (exercise)
   - Query history
   - Find the slowest queries (exercise)
+- Stage 2 — Access control
+  - Roles and grants
+  - Create a read-only role (exercise)
+  - Least privilege
+  - Grant read access to a schema (exercise)
+  - Service users and key pairs
+  - Create a service user (exercise)
+- Stage 3 — Loading data
+  - Stages and file formats
+  - Create a file format and a stage (exercise)
+  - Upload the raw files (exercise)
+  - COPY INTO
+  - Load the raw tables (exercise)
+  - Find bad rows before loading (exercise)
+  - Infer a schema from a file (exercise)
+  - Snowpipe
+- Stage 4 — Snowflake SQL
+  - VARIANT and JSON
+  - Load the order events (exercise)
+  - Query a VARIANT column (exercise)
+  - FLATTEN
+  - Flatten the order items (exercise)
+  - QUALIFY
+  - Latest status per order (exercise)
 
 ## 5. Working with AI Agents (hands-on)
 
-Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to structured output.
-2 stages, 12 items.
+Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools and the agent loop.
+4 stages, 22 items.
 
 - Stage 0 — Working with agents
   - What is an AI agent?
@@ -60,3 +84,15 @@ Work with AI agents on data: how coding agents use context, rules and MCP, then 
   - A system prompt for SQL (exercise)
   - Structured output with a forced tool
   - Parse a question into fields (exercise)
+- Stage 2 — Tools
+  - Tools Claude can call
+  - Two Snowflake tools (exercise)
+  - Describe the tools to Claude (exercise)
+  - The tool use cycle
+  - One tool round trip (exercise)
+- Stage 3 — The agent loop
+  - The agent loop
+  - Loop until Claude is done (exercise)
+  - Know why the loop stopped (exercise)
+  - Errors and recovery
+  - Turn tool errors into results (exercise)

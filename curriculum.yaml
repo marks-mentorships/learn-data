@@ -1904,7 +1904,7 @@ courses:
       file: airflow/lessons/observability.html
 - id: snowflake
   title: Snowflake
-  summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, workspaces, warehouses, credits and cost guardrails, and query history.'
+  summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, and VARIANT, FLATTEN and QUALIFY.'
   folder: snowflake
   stages:
   - id: stage_0_orientation
@@ -2116,9 +2116,319 @@ courses:
           - WAREHOUSE_NAME
           - TOTAL_ELAPSED_TIME
           min_rows: 1
+  - id: stage_2_access_control
+    title: Stage 2 — Access control
+    items:
+    - id: roles_grants
+      title: Roles and grants
+      type: lesson
+      file: snowflake/lessons/stage2/roles_grants.html
+    - id: reader_role
+      title: Create a read-only role
+      type: exercise
+      lesson: snowflake/lessons/stage2/roles_grants.html
+      exercise: snowflake/exercises/stage2/reader_role.sql
+      original: snowflake/originals/stage2/reader_role.sql
+      hints: snowflake/hints/stage2/reader_role.md
+      quiz: snowflake/quiz/stage2.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: ROLES
+          name: LEARN_READER
+        - type: grant_exists
+          role: LEARN_ROLE
+          privilege: USAGE
+          'on': ROLE
+          name: LEARN_READER
+    - id: least_privilege
+      title: Least privilege
+      type: lesson
+      file: snowflake/lessons/stage2/least_privilege.html
+    - id: schema_grants
+      title: Grant read access to a schema
+      type: exercise
+      lesson: snowflake/lessons/stage2/least_privilege.html
+      exercise: snowflake/exercises/stage2/schema_grants.sql
+      original: snowflake/originals/stage2/schema_grants.sql
+      hints: snowflake/hints/stage2/schema_grants.md
+      quiz: snowflake/quiz/stage2.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: SCHEMAS
+          name: RAW
+          in: DATABASE LEARN_SNOWFLAKE
+        - type: grant_exists
+          role: LEARN_READER
+          privilege: USAGE
+          'on': DATABASE
+          name: LEARN_SNOWFLAKE
+        - type: grant_exists
+          role: LEARN_READER
+          privilege: USAGE
+          'on': SCHEMA
+          name: LEARN_SNOWFLAKE.RAW
+        - type: grant_exists
+          role: LEARN_READER
+          privilege: USAGE
+          'on': WAREHOUSE
+          name: LEARN_WH
+        - type: grant_exists
+          future: true
+          role: LEARN_READER
+          privilege: SELECT
+          'on': TABLE
+          schema: LEARN_SNOWFLAKE.RAW
+    - id: key_pair_auth
+      title: Service users and key pairs
+      type: lesson
+      file: snowflake/lessons/stage2/key_pair_auth.html
+    - id: service_user
+      title: Create a service user
+      type: exercise
+      lesson: snowflake/lessons/stage2/key_pair_auth.html
+      exercise: snowflake/exercises/stage2/service_user.sql
+      original: snowflake/originals/stage2/service_user.sql
+      hints: snowflake/hints/stage2/service_user.md
+      quiz: snowflake/quiz/stage2.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: describe_property
+          describe: USER LEARN_SVC
+          property: TYPE
+          expected: SERVICE
+        - type: describe_property
+          describe: USER LEARN_SVC
+          property: DEFAULT_ROLE
+          expected: LEARN_READER
+        - type: describe_property
+          describe: USER LEARN_SVC
+          property: RSA_PUBLIC_KEY_FP
+          startswith: 'SHA256:'
+        - type: query_value
+          name: LEARN_SVC holds LEARN_READER
+          sql: SHOW GRANTS TO USER LEARN_SVC; SELECT COUNT(*) FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE "role" = 'LEARN_READER'
+          expected: '1'
+  - id: stage_3_loading_data
+    title: Stage 3 — Loading data
+    items:
+    - id: stages_formats
+      title: Stages and file formats
+      type: lesson
+      file: snowflake/lessons/stage3/stages_formats.html
+    - id: stage_and_format
+      title: Create a file format and a stage
+      type: exercise
+      lesson: snowflake/lessons/stage3/stages_formats.html
+      exercise: snowflake/exercises/stage3/stage_and_format.sql
+      original: snowflake/originals/stage3/stage_and_format.sql
+      hints: snowflake/hints/stage3/stage_and_format.md
+      quiz: snowflake/quiz/stage3.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: FILE FORMATS
+          name: CSV_FMT
+          in: SCHEMA LEARN_SNOWFLAKE.RAW
+        - type: describe_property
+          describe: FILE FORMAT LEARN_SNOWFLAKE.RAW.CSV_FMT
+          property: SKIP_HEADER
+          expected: '1'
+        - type: object_exists
+          show: STAGES
+          name: LANDING
+          in: SCHEMA LEARN_SNOWFLAKE.RAW
+    - id: put_files
+      title: Upload the raw files
+      type: exercise
+      lesson: snowflake/lessons/stage3/stages_formats.html
+      exercise: snowflake/exercises/stage3/put_files.sql
+      original: snowflake/originals/stage3/put_files.sql
+      hints: snowflake/hints/stage3/put_files.md
+      quiz: snowflake/quiz/stage3.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: stage_file_exists
+          stage: '@LEARN_SNOWFLAKE.RAW.LANDING'
+          path: raw_customers.csv
+        - type: stage_file_exists
+          stage: '@LEARN_SNOWFLAKE.RAW.LANDING'
+          path: raw_orders.csv
+        - type: stage_file_exists
+          stage: '@LEARN_SNOWFLAKE.RAW.LANDING'
+          path: raw_payments.csv
+    - id: copy_into
+      title: COPY INTO
+      type: lesson
+      file: snowflake/lessons/stage3/copy_into.html
+    - id: copy_raw
+      title: Load the raw tables
+      type: exercise
+      lesson: snowflake/lessons/stage3/copy_into.html
+      exercise: snowflake/exercises/stage3/copy_raw.sql
+      original: snowflake/originals/stage3/copy_raw.sql
+      hints: snowflake/hints/stage3/copy_raw.md
+      quiz: snowflake/quiz/stage3.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: RAW_CUSTOMERS has 100 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_CUSTOMERS
+          expected: '100'
+        - type: query_value
+          name: RAW_ORDERS has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS
+          expected: '99'
+        - type: query_value
+          name: RAW_PAYMENTS has 113 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS
+          expected: '113'
+    - id: copy_errors
+      title: Find bad rows before loading
+      type: exercise
+      lesson: snowflake/lessons/stage3/copy_into.html
+      exercise: snowflake/exercises/stage3/copy_errors.sql
+      original: snowflake/originals/stage3/copy_errors.sql
+      hints: snowflake/hints/stage3/copy_errors.md
+      quiz: snowflake/quiz/stage3.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - ERROR
+          - LINE
+          min_rows: 2
+    - id: infer_schema
+      title: Infer a schema from a file
+      type: exercise
+      lesson: snowflake/lessons/stage3/copy_into.html
+      exercise: snowflake/exercises/stage3/infer_schema.sql
+      original: snowflake/originals/stage3/infer_schema.sql
+      hints: snowflake/hints/stage3/infer_schema.md
+      quiz: snowflake/quiz/stage3.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - COLUMN_NAME
+          - TYPE
+          min_rows: 4
+    - id: snowpipe
+      title: Snowpipe
+      type: lesson
+      file: snowflake/lessons/stage3/snowpipe.html
+  - id: stage_4_snowflake_sql
+    title: Stage 4 — Snowflake SQL
+    items:
+    - id: variant_json
+      title: VARIANT and JSON
+      type: lesson
+      file: snowflake/lessons/stage4/variant_json.html
+    - id: load_json
+      title: Load the order events
+      type: exercise
+      lesson: snowflake/lessons/stage4/variant_json.html
+      exercise: snowflake/exercises/stage4/load_json.sql
+      original: snowflake/originals/stage4/load_json.sql
+      hints: snowflake/hints/stage4/load_json.md
+      quiz: snowflake/quiz/stage4.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: ORDER_EVENTS has 117 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.ORDER_EVENTS
+          expected: '117'
+    - id: query_variant
+      title: Query a VARIANT column
+      type: exercise
+      lesson: snowflake/lessons/stage4/variant_json.html
+      exercise: snowflake/exercises/stage4/query_variant.sql
+      original: snowflake/originals/stage4/query_variant.sql
+      hints: snowflake/hints/stage4/query_variant.md
+      quiz: snowflake/quiz/stage4.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - ORDER_ID
+          - EVENT
+          - AT
+          min_rows: 117
+    - id: flatten
+      title: FLATTEN
+      type: lesson
+      file: snowflake/lessons/stage4/flatten.html
+    - id: flatten_items
+      title: Flatten the order items
+      type: exercise
+      lesson: snowflake/lessons/stage4/flatten.html
+      exercise: snowflake/exercises/stage4/flatten_items.sql
+      original: snowflake/originals/stage4/flatten_items.sql
+      hints: snowflake/hints/stage4/flatten_items.md
+      quiz: snowflake/quiz/stage4.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - ORDER_ID
+          - SKU
+          - QTY
+          - PRICE
+          min_rows: 82
+    - id: qualify
+      title: QUALIFY
+      type: lesson
+      file: snowflake/lessons/stage4/qualify.html
+    - id: latest_status
+      title: Latest status per order
+      type: exercise
+      lesson: snowflake/lessons/stage4/qualify.html
+      exercise: snowflake/exercises/stage4/latest_status.sql
+      original: snowflake/originals/stage4/latest_status.sql
+      hints: snowflake/hints/stage4/latest_status.md
+      quiz: snowflake/quiz/stage4.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: VIEWS
+          name: LATEST_ORDER_STATUS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: query_value
+          name: LATEST_ORDER_STATUS has 40 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.LATEST_ORDER_STATUS
+          expected: '40'
+        - type: query_value
+          name: 17 orders end completed
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.LATEST_ORDER_STATUS WHERE EVENT = 'completed'
+          expected: '17'
 - id: ai-agents
   title: Working with AI Agents
-  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to structured output.'
+  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools and the agent loop.'
   folder: ai-agents
   stages:
   - id: stage_0_orientation
@@ -2226,3 +2536,145 @@ courses:
             - filters
             equals:
               table: RAW_ORDERS
+  - id: stage_2_tools
+    title: Stage 2 — Tools
+    items:
+    - id: tool_schemas
+      title: Tools Claude can call
+      type: lesson
+      file: ai-agents/lessons/stage2/tool_schemas.html
+      quiz: ai-agents/quiz/stage2.yaml
+    - id: sql_tools
+      title: Two Snowflake tools
+      type: exercise
+      lesson: ai-agents/lessons/stage2/tool_schemas.html
+      exercise: ai-agents/exercises/stage2/sql_tools.py
+      original: ai-agents/originals/stage2/sql_tools.py
+      hints: ai-agents/hints/stage2/sql_tools.md
+      quiz: ai-agents/quiz/stage2.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage2/test_sql_tools.py
+        live:
+        - call: exercises.stage2.sql_tools:run_sql
+          with:
+          - snowflake
+          args:
+          - SELECT COUNT(*) AS N FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS
+          expect:
+            keys:
+            - columns
+            - rows
+    - id: tool_specs
+      title: Describe the tools to Claude
+      type: exercise
+      lesson: ai-agents/lessons/stage2/tool_schemas.html
+      exercise: ai-agents/exercises/stage2/tool_specs.py
+      original: ai-agents/originals/stage2/tool_specs.py
+      hints: ai-agents/hints/stage2/tool_specs.md
+      quiz: ai-agents/quiz/stage2.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage2/test_tool_specs.py
+        live:
+        - call: exercises.stage2.tool_specs:pick_tool
+          args:
+          - What columns does LEARN_SNOWFLAKE.RAW.RAW_ORDERS have?
+          expect:
+            equals:
+              name: describe_table
+    - id: tool_use_cycle
+      title: The tool use cycle
+      type: lesson
+      file: ai-agents/lessons/stage2/tool_use_cycle.html
+      quiz: ai-agents/quiz/stage2.yaml
+    - id: tool_round_trip
+      title: One tool round trip
+      type: exercise
+      lesson: ai-agents/lessons/stage2/tool_use_cycle.html
+      exercise: ai-agents/exercises/stage2/tool_round_trip.py
+      original: ai-agents/originals/stage2/tool_round_trip.py
+      hints: ai-agents/hints/stage2/tool_round_trip.md
+      quiz: ai-agents/quiz/stage2.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage2/test_tool_round_trip.py
+        live:
+        - call: exercises.stage2.tool_round_trip:answer
+          with:
+          - client
+          - snowflake
+          args:
+          - How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDERS?
+          expect:
+            contains: '99'
+  - id: stage_3_agent_loop
+    title: Stage 3 — The agent loop
+    items:
+    - id: agent_loop_lesson
+      title: The agent loop
+      type: lesson
+      file: ai-agents/lessons/stage3/agent_loop.html
+      quiz: ai-agents/quiz/stage3.yaml
+    - id: agent_loop
+      title: Loop until Claude is done
+      type: exercise
+      lesson: ai-agents/lessons/stage3/agent_loop.html
+      exercise: ai-agents/exercises/stage3/agent_loop.py
+      original: ai-agents/originals/stage3/agent_loop.py
+      hints: ai-agents/hints/stage3/agent_loop.md
+      quiz: ai-agents/quiz/stage3.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage3/test_agent_loop.py
+        live:
+        - call: exercises.stage3.agent_loop:run_agent
+          with:
+          - client
+          - snowflake
+          args:
+          - Which payment method has the highest total amount in LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS?
+          expect:
+            contains:
+              answer: credit_card
+            equals:
+              stop: end_turn
+    - id: stop_conditions
+      title: Know why the loop stopped
+      type: exercise
+      lesson: ai-agents/lessons/stage3/agent_loop.html
+      exercise: ai-agents/exercises/stage3/stop_conditions.py
+      original: ai-agents/originals/stage3/stop_conditions.py
+      hints: ai-agents/hints/stage3/stop_conditions.md
+      quiz: ai-agents/quiz/stage3.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage3/test_stop_conditions.py
+    - id: errors_recovery
+      title: Errors and recovery
+      type: lesson
+      file: ai-agents/lessons/stage3/errors_recovery.html
+      quiz: ai-agents/quiz/stage3.yaml
+    - id: tool_errors
+      title: Turn tool errors into results
+      type: exercise
+      lesson: ai-agents/lessons/stage3/errors_recovery.html
+      exercise: ai-agents/exercises/stage3/tool_errors.py
+      original: ai-agents/originals/stage3/tool_errors.py
+      hints: ai-agents/hints/stage3/tool_errors.md
+      quiz: ai-agents/quiz/stage3.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage3/test_tool_errors.py
+        live:
+        - call: exercises.stage3.tool_errors:run_agent
+          with:
+          - client
+          - snowflake
+          args:
+          - How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDER? If that table does not exist, find the right one.
+          expect:
+            equals:
+              stop: end_turn
+            contains:
+              answer: '99'

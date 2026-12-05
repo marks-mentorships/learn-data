@@ -9,8 +9,8 @@ Free, hands-on courses that run in your terminal. You write the code, a checker 
 | 1 | [Terminal](terminal/) | Navigate, files, pipes, PATH, Git and SSH. Mac or Windows (WSL). | 8 stages, 9 lessons, 25 exercises |
 | 2 | [dbt](dbt/) | A dbt project on DuckDB, from your first model to production patterns. No cloud account. | 8 stages, 16 lessons, 34 exercises |
 | 3 | [Airflow](airflow/) | Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic tasks. | 4 stages, 10 lessons, 32 exercises |
-| 4 | [Snowflake](snowflake/) | The Snowflake cloud data warehouse on your own trial account: architecture, workspaces, warehouses, credits and cost guardrails, query history. | 2 stages, 7 lessons, 7 exercises |
-| 5 | [Working with AI Agents](ai-agents/) | How coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to structured output. | 2 stages, 9 lessons, 3 exercises |
+| 4 | [Snowflake](snowflake/) | The Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, VARIANT, FLATTEN and QUALIFY. | 5 stages, 16 lessons, 19 exercises |
+| 5 | [Working with AI Agents](ai-agents/) | How coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools and the agent loop. | 4 stages, 13 lessons, 9 exercises |
 
 Take them in order. The dbt and Airflow courses assume you are comfortable in a terminal. The Snowflake course needs a free Snowflake trial account, and the AI agents course needs an Anthropic API key and reuses the Snowflake course's connection, so take Snowflake first.
 
