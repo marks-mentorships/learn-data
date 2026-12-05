@@ -24,7 +24,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 18. Lessons are written in Markdown and built with a copy of `terminal/build_lessons.py`, which adds a `<title>` (the lesson chat uses it) and the chat include.
 19. No icons or emoji anywhere in the new CLIs. No `COURSE_EMOJI`.
 20. Copy dbt's `quiz/loader.py` (Airflow's silently skips stage quizzes).
-21. Build in phases. Phase 1: remove dbt-snowflake, both checkers, Stages 0 and 1 of both courses with drawings, root registration. Later stages only after phase 1 passes a live smoke test.
+21. Build in phases. Phase 1: remove dbt-snowflake, both checkers, Stages 0 and 1 of both courses with drawings, root registration. Later stages only after phase 1 passes a live smoke test. Amended 2026-12-05: the user chose to build phase 2 (Snowflake Stages 2 to 4, AI agents Stages 2 and 3) before the phase 1 smoke test; both are smoke-tested together.
 
 ## Snowflake course outline (about 40 exercises)
 
