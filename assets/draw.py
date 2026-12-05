@@ -82,7 +82,7 @@ og = """
 const bw=330, bh=150, by=80, xs=[0,1,2,3,4].map(i=>35+i*400);
 const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','7 exercises'],['ai agents','3 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
-courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+72,62);text(c,xs[i]+bw/2,by+124,40);});
+courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+70,52);text(c,xs[i]+bw/2,by+124,40);});
 for(let i=0;i<4;i++)arrow([[xs[i]+bw+6,by+bh/2],[xs[i]+bw+36,by+bh/2-14],[xs[i+1]-8,by+bh/2]],{strokeWidth:2.8});
 text('learn data',1000,480,140);
 text('free, hands-on courses that run in your terminal',1000,580,56);
