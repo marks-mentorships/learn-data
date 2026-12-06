@@ -25,6 +25,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 19. No icons or emoji anywhere in the new CLIs. No `COURSE_EMOJI`.
 20. Copy dbt's `quiz/loader.py` (Airflow's silently skips stage quizzes).
 21. Build in phases. Phase 1: remove dbt-snowflake, both checkers, Stages 0 and 1 of both courses with drawings, root registration. Later stages only after phase 1 passes a live smoke test. Amended 2026-12-05: the user chose to build phase 2 (Snowflake Stages 2 to 4, AI agents Stages 2 and 3) before the phase 1 smoke test; both are smoke-tested together. Amended again 2026-12-05: the user chose to build phase 3 (Snowflake Stages 5 to 7, AI agents Stage 4) before any smoke test; all three phases are smoke-tested together. Amended 2026-12-06: phase 4 (Snowflake Stages 8 to 10, AI agents Stage 5) is also built before any smoke test, and AI agents Stages 5 and 6 are swapped so Cortex Agents follows Snowflake Stage 13 (Cortex AI) in phase 5.
+22. Phase 4 findings from the docs, 2026-12-06. Data metric functions are not supported on trial accounts, so Stage 8 teaches them in a lesson only, with no exercise. `snowflake-snowpark-python` requires `snowflake-connector-python<5`, and the course venv pins 5.x, so Snowpark scripts carry PEP 723 inline metadata and run with `uv run --script` (checker rule `python_script` with `isolated: true`). The `mcp` SDK 2.x renamed `FastMCP` to `MCPServer`; AI agents Stage 5 uses `MCPServer`, and its tools raise `ToolError` so the message reaches the client. Running a notebook in Workspaces needs the container runtime, which trials may not offer, so Stage 10 grades only the notebook upload.
 
 ## Snowflake course outline (about 40 exercises)
 
@@ -38,7 +39,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 | 5 | Data protection | Time Travel, `UNDROP`, zero-copy clone, Fail-safe |
 | 6 | Pipelines inside Snowflake | streams, tasks, task graphs, dynamic tables (incl. SCD Type 2) |
 | 7 | dbt on Snowflake | `dbt-snowflake` locally with key-pair auth, warehouse per model, transient/dynamic table/incremental merge, CI on a clone; then dbt Projects on Snowflake: `CREATE DBT PROJECT`, `EXECUTE DBT PROJECT`, schedule with a task |
-| 8 | Governance | masking and row access policies, tags, classification, data metric functions, access history |
+| 8 | Governance | masking and row access policies, tags, classification, data metric functions (lesson only: not on trials), access history |
 | 9 | Performance | query profile, caching, clustering, search optimization, query acceleration |
 | 10 | Python in Snowflake | Snowpark, UDFs, stored procedures, Notebooks in Workspaces |
 | 11 | Dashboards | Snowflake Dashboards (`.dash`), Streamlit in Snowflake, when to use which |
