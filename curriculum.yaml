@@ -1905,7 +1905,7 @@ courses:
 - id: snowflake
   title: Snowflake
   summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, data protection, streams, tasks and
-    dynamic tables, and dbt on Snowflake.'
+    dynamic tables, dbt on Snowflake, governance, performance and Python.'
   folder: snowflake
   stages:
   - id: stage_0_orientation
@@ -2971,9 +2971,347 @@ courses:
           task: LEARN_SNOWFLAKE.WORK.DBT_NIGHTLY
           expected: SUCCEEDED
           wait_seconds: 300
+  - id: stage_8_governance
+    title: Stage 8 — Governance
+    items:
+    - id: masking_policies
+      title: Masking policies
+      type: lesson
+      file: snowflake/lessons/stage8/masking_policies.html
+    - id: mask_email
+      title: Mask the email column
+      type: exercise
+      lesson: snowflake/lessons/stage8/masking_policies.html
+      exercise: snowflake/exercises/stage8/mask_email.sql
+      original: snowflake/originals/stage8/mask_email.sql
+      hints: snowflake/hints/stage8/mask_email.md
+      quiz: snowflake/quiz/stage8.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: policy_attached
+          table: LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII
+          policy: EMAIL_MASK
+          column: EMAIL
+          kind: MASKING_POLICY
+        - type: query_value
+          name: LEARN_READER sees all 100 emails masked
+          as_role: LEARN_READER
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII WHERE EMAIL = '***MASKED***'
+          expected: '100'
+        - type: query_value
+          name: ACCOUNTADMIN sees no masked email
+          sql: USE ROLE ACCOUNTADMIN; SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII WHERE EMAIL = '***MASKED***'
+          expected: '0'
+    - id: row_access_policies
+      title: Row access policies
+      type: lesson
+      file: snowflake/lessons/stage8/row_access.html
+    - id: row_access
+      title: Filter orders by role
+      type: exercise
+      lesson: snowflake/lessons/stage8/row_access.html
+      exercise: snowflake/exercises/stage8/row_access.sql
+      original: snowflake/originals/stage8/row_access.sql
+      hints: snowflake/hints/stage8/row_access.md
+      quiz: snowflake/quiz/stage8.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: policy_attached
+          table: LEARN_SNOWFLAKE.WORK.ORDERS_GOV
+          policy: ORDERS_BY_STATUS
+          kind: ROW_ACCESS_POLICY
+        - type: query_value
+          name: LEARN_READER sees only the 67 completed orders
+          as_role: LEARN_READER
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_GOV
+          expected: '67'
+        - type: query_value
+          name: ACCOUNTADMIN sees all 99 orders
+          sql: USE ROLE ACCOUNTADMIN; SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_GOV
+          expected: '99'
+    - id: tags_classification
+      title: Tags and classification
+      type: lesson
+      file: snowflake/lessons/stage8/tags_classification.html
+    - id: tag_masking
+      title: Mask a column through a tag
+      type: exercise
+      lesson: snowflake/lessons/stage8/tags_classification.html
+      exercise: snowflake/exercises/stage8/tag_masking.sql
+      original: snowflake/originals/stage8/tag_masking.sql
+      hints: snowflake/hints/stage8/tag_masking.md
+      quiz: snowflake/quiz/stage8.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: LAST_NAME carries the tag PII = 'name'
+          sql: "SELECT SYSTEM$GET_TAG('LEARN_SNOWFLAKE.WORK.PII',\n  'LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII.LAST_NAME', 'COLUMN')"
+          expected: name
+        - type: policy_attached
+          table: LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII
+          policy: PII_TAG_MASK
+          column: LAST_NAME
+          kind: MASKING_POLICY
+        - type: query_value
+          name: LEARN_READER sees all 100 last names masked
+          as_role: LEARN_READER
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII WHERE LAST_NAME = '***MASKED***'
+          expected: '100'
+    - id: classify
+      title: Classify the customer table
+      type: exercise
+      lesson: snowflake/lessons/stage8/tags_classification.html
+      exercise: snowflake/exercises/stage8/classify.sql
+      original: snowflake/originals/stage8/classify.sql
+      hints: snowflake/hints/stage8/classify.md
+      quiz: snowflake/quiz/stage8.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: classification tagged EMAIL with the semantic category EMAIL
+          sql: "SELECT SYSTEM$GET_TAG('SNOWFLAKE.CORE.SEMANTIC_CATEGORY',\n  'LEARN_SNOWFLAKE.WORK.CUSTOMERS_PII.EMAIL', 'COLUMN')"
+          expected: EMAIL
+    - id: data_quality_lineage
+      title: Data quality and lineage
+      type: lesson
+      file: snowflake/lessons/stage8/data_quality_lineage.html
+  - id: stage_9_performance
+    title: Stage 9 — Performance
+    items:
+    - id: reading_query_profiles
+      title: Reading a query profile
+      type: lesson
+      file: snowflake/lessons/stage9/query_profile.html
+    - id: query_profile
+      title: Read a query's operator statistics
+      type: exercise
+      lesson: snowflake/lessons/stage9/query_profile.html
+      exercise: snowflake/exercises/stage9/query_profile.sql
+      original: snowflake/originals/stage9/query_profile.sql
+      hints: snowflake/hints/stage9/query_profile.md
+      quiz: snowflake/quiz/stage9.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - OPERATOR_ID
+          - OPERATOR_TYPE
+          - OPERATOR_STATISTICS
+          min_rows: 3
+    - id: caching_layers
+      title: Result cache, warehouse cache and metadata
+      type: lesson
+      file: snowflake/lessons/stage9/caching.html
+    - id: result_cache
+      title: Reuse a cached result
+      type: exercise
+      lesson: snowflake/lessons/stage9/caching.html
+      exercise: snowflake/exercises/stage9/result_cache.sql
+      original: snowflake/originals/stage9/result_cache.sql
+      hints: snowflake/hints/stage9/result_cache.md
+      quiz: snowflake/quiz/stage9.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - QUERY_ID
+          - QUERY_TEXT
+          - BYTES_SCANNED
+          min_rows: 1
+        - type: query_value
+          name: the second run scanned no bytes, so it came from the result cache
+          sql: SELECT IFF(BYTES_SCANNED = 0, 'yes', 'no') FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_SESSION()) WHERE QUERY_ID = $second_qid
+          expected: 'yes'
+    - id: micro_partitions_clustering
+      title: Micro-partitions and clustering
+      type: lesson
+      file: snowflake/lessons/stage9/clustering.html
+    - id: clustering
+      title: Cluster a copy of the orders
+      type: exercise
+      lesson: snowflake/lessons/stage9/clustering.html
+      exercise: snowflake/exercises/stage9/clustering.sql
+      original: snowflake/originals/stage9/clustering.sql
+      hints: snowflake/hints/stage9/clustering.md
+      quiz: snowflake/quiz/stage9.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: ORDERS_SAMPLE has 1,500,000 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_SAMPLE
+          expected: '1500000'
+        - type: object_text
+          show: TABLES
+          name: ORDERS_SAMPLE
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: cluster_by
+          contains: O_ORDERDATE
+        - type: object_property
+          show: TABLES
+          name: ORDERS_SAMPLE
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: automatic_clustering
+          expected: 'OFF'
+    - id: search_and_acceleration
+      title: Search optimization and query acceleration
+      type: lesson
+      file: snowflake/lessons/stage9/search_and_acceleration.html
+    - id: search_optimization
+      title: Add search optimization
+      type: exercise
+      lesson: snowflake/lessons/stage9/search_and_acceleration.html
+      exercise: snowflake/exercises/stage9/search_optimization.sql
+      original: snowflake/originals/stage9/search_optimization.sql
+      hints: snowflake/hints/stage9/search_optimization.md
+      quiz: snowflake/quiz/stage9.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: TABLES
+          name: ORDERS_SAMPLE
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: search_optimization
+          expected: 'ON'
+        - type: last_result
+          columns:
+          - expression_id
+          - method
+          - target
+          min_rows: 1
+    - id: acceleration_estimate
+      title: Estimate query acceleration
+      type: exercise
+      lesson: snowflake/lessons/stage9/search_and_acceleration.html
+      exercise: snowflake/exercises/stage9/acceleration_estimate.sql
+      original: snowflake/originals/stage9/acceleration_estimate.sql
+      hints: snowflake/hints/stage9/acceleration_estimate.md
+      quiz: snowflake/quiz/stage9.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: last_result
+          columns:
+          - STATUS
+          min_rows: 1
+  - id: stage_10_python
+    title: Stage 10 — Python in Snowflake
+    items:
+    - id: python_udfs
+      title: Python UDFs
+      type: lesson
+      file: snowflake/lessons/stage10/python_udfs.html
+    - id: order_size_udf
+      title: Write a Python UDF
+      type: exercise
+      lesson: snowflake/lessons/stage10/python_udfs.html
+      exercise: snowflake/exercises/stage10/order_size_udf.sql
+      original: snowflake/originals/stage10/order_size_udf.sql
+      hints: snowflake/hints/stage10/order_size_udf.md
+      quiz: snowflake/quiz/stage10.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: ORDER_SIZE(500) is small
+          sql: USE ROLE ACCOUNTADMIN; USE WAREHOUSE LEARN_WH; SELECT LEARN_SNOWFLAKE.WORK.ORDER_SIZE(500)
+          expected: small
+        - type: query_value
+          name: ORDER_SIZE(1000) is medium, so 1000 is not small
+          sql: USE ROLE ACCOUNTADMIN; USE WAREHOUSE LEARN_WH; SELECT LEARN_SNOWFLAKE.WORK.ORDER_SIZE(1000)
+          expected: medium
+        - type: query_value
+          name: 3 payments are large (AMOUNT 3000 or more)
+          sql: USE ROLE ACCOUNTADMIN; USE WAREHOUSE LEARN_WH; SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS WHERE LEARN_SNOWFLAKE.WORK.ORDER_SIZE(AMOUNT) = 'large'
+          expected: '3'
+    - id: snowpark_dataframes
+      title: Snowpark DataFrames and stored procedures
+      type: lesson
+      file: snowflake/lessons/stage10/snowpark.html
+    - id: payment_totals_proc
+      title: A Python stored procedure with Snowpark
+      type: exercise
+      lesson: snowflake/lessons/stage10/snowpark.html
+      exercise: snowflake/exercises/stage10/payment_totals_proc.sql
+      original: snowflake/originals/stage10/payment_totals_proc.sql
+      hints: snowflake/hints/stage10/payment_totals_proc.md
+      quiz: snowflake/quiz/stage10.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: PROCEDURES
+          name: BUILD_PAYMENT_TOTALS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: query_value
+          name: PAYMENT_TOTALS has 4 rows, one per payment method
+          sql: USE ROLE ACCOUNTADMIN; SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.PAYMENT_TOTALS
+          expected: '4'
+        - type: query_value
+          name: credit_card totals 87100
+          sql: USE ROLE ACCOUNTADMIN; USE WAREHOUSE LEARN_WH; SELECT TOTAL FROM LEARN_SNOWFLAKE.WORK.PAYMENT_TOTALS WHERE PAYMENT_METHOD = 'credit_card'
+          expected: '87100'
+    - id: customer_ltv
+      title: Run Snowpark from your laptop
+      type: exercise
+      lesson: snowflake/lessons/stage10/snowpark.html
+      exercise: snowflake/exercises/stage10/customer_ltv.py
+      original: snowflake/originals/stage10/customer_ltv.py
+      hints: snowflake/hints/stage10/customer_ltv.md
+      quiz: snowflake/quiz/stage10.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: python_script
+          isolated: true
+        - type: query_value
+          name: CUSTOMER_LTV has 62 rows, one per customer with a payment
+          sql: USE ROLE ACCOUNTADMIN; SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_LTV
+          expected: '62'
+        - type: query_value
+          name: the largest LIFETIME_VALUE is 9900
+          sql: USE ROLE ACCOUNTADMIN; USE WAREHOUSE LEARN_WH; SELECT MAX(LIFETIME_VALUE) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_LTV
+          expected: '9900'
+    - id: notebooks_in_workspaces
+      title: Notebooks in Workspaces
+      type: lesson
+      file: snowflake/lessons/stage10/notebooks.html
+    - id: push_notebook
+      title: Push a notebook to the course workspace
+      type: exercise
+      lesson: snowflake/lessons/stage10/notebooks.html
+      exercise: snowflake/exercises/stage10/push_notebook.sql
+      original: snowflake/originals/stage10/push_notebook.sql
+      hints: snowflake/hints/stage10/push_notebook.md
+      quiz: snowflake/quiz/stage10.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: workspace_file_exists
+          workspace: LEARN_SNOWFLAKE.WORK.COURSE_WS
+          path: notebooks/explore_orders.ipynb
 - id: ai-agents
   title: Working with AI Agents
-  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop and guardrails.'
+  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop, guardrails and MCP.'
   folder: ai-agents
   stages:
   - id: stage_0_orientation
@@ -3310,3 +3648,71 @@ courses:
       verifier: agent
       agent_checks:
         fixed: tests/stage4/test_human_approval.py
+  - id: stage_5_mcp
+    title: Stage 5 — MCP
+    items:
+    - id: mcp_basics
+      title: 'MCP: hosts, clients and servers'
+      type: lesson
+      file: ai-agents/lessons/stage5/mcp_basics.html
+      quiz: ai-agents/quiz/stage5.yaml
+    - id: mcp_server
+      title: A Snowflake MCP server
+      type: exercise
+      lesson: ai-agents/lessons/stage5/mcp_basics.html
+      exercise: ai-agents/exercises/stage5/mcp_server.py
+      original: ai-agents/originals/stage5/mcp_server.py
+      hints: ai-agents/hints/stage5/mcp_server.md
+      quiz: ai-agents/quiz/stage5.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage5/test_mcp_server.py
+        live:
+        - call: exercises.stage5.mcp_server:list_tool_names
+          with: []
+          expect:
+            startswith: describe_table, run_sql
+    - id: mcp_client
+      title: An MCP client over stdio
+      type: exercise
+      lesson: ai-agents/lessons/stage5/mcp_basics.html
+      exercise: ai-agents/exercises/stage5/mcp_client.py
+      original: ai-agents/originals/stage5/mcp_client.py
+      hints: ai-agents/hints/stage5/mcp_client.md
+      quiz: ai-agents/quiz/stage5.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage5/test_mcp_client.py
+        live:
+        - call: exercises.stage5.mcp_client:count_orders_via_server
+          with: []
+          expect:
+            contains:
+              text: '99'
+    - id: mcp_snowflake
+      title: MCP in Claude Code, Cursor and Snowflake
+      type: lesson
+      file: ai-agents/lessons/stage5/mcp_snowflake.html
+      quiz: ai-agents/quiz/stage5.yaml
+    - id: mcp_agent
+      title: An agent with MCP tools
+      type: exercise
+      lesson: ai-agents/lessons/stage5/mcp_snowflake.html
+      exercise: ai-agents/exercises/stage5/mcp_agent.py
+      original: ai-agents/originals/stage5/mcp_agent.py
+      hints: ai-agents/hints/stage5/mcp_agent.md
+      quiz: ai-agents/quiz/stage5.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage5/test_mcp_agent.py
+        live:
+        - call: exercises.stage5.mcp_agent:run_agent
+          with:
+          - client
+          args:
+          - How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDERS?
+          expect:
+            contains:
+              answer: '99'
+            equals:
+              stop: end_turn

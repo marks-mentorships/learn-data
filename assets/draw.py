@@ -59,7 +59,7 @@ function person(cx,gy,o={}){
 # Bottom: the loop every exercise runs: write code, run the check, fix until it passes.
 hero = """
 const bw=250, bh=160, by=70, xs=[0,1,2,3,4].map(i=>35+i*320);
-const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','36 exercises'],['ai agents','13 exercises']];
+const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','49 exercises'],['ai agents','16 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
 courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+74,44);text(c,xs[i]+bw/2,by+130,36);});
 for(let i=0;i<4;i++)arrow([[xs[i]+bw+6,by+bh/2],[xs[i]+bw+34,by+bh/2-12],[xs[i+1]-8,by+bh/2]],{strokeWidth:2.6});
@@ -80,7 +80,7 @@ signature();
 # og: sandwich cover. Top, the courses in order; middle, the title; bottom, the check loop.
 og = """
 const bw=330, bh=150, by=80, xs=[0,1,2,3,4].map(i=>35+i*400);
-const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','36 exercises'],['ai agents','13 exercises']];
+const courses=[['terminal','25 exercises'],['dbt','34 exercises'],['airflow','32 exercises'],['snowflake','49 exercises'],['ai agents','16 exercises']];
 highlight(xs[0]-14,by-12,bw+28,bh+24);
 courses.forEach(([n,c],i)=>{rect(xs[i],by,bw,bh);text(n,xs[i]+bw/2,by+70,52);text(c,xs[i]+bw/2,by+124,40);});
 for(let i=0;i<4;i++)arrow([[xs[i]+bw+6,by+bh/2],[xs[i]+bw+36,by+bh/2-14],[xs[i+1]-8,by+bh/2]],{strokeWidth:2.8});

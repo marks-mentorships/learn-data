@@ -21,8 +21,8 @@ Write Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic ta
 
 ## 4. Snowflake (hands-on)
 
-Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, VARIANT, FLATTEN and QUALIFY, data protection, streams, tasks and dynamic tables, and dbt on Snowflake.
-8 stages, 62 items.
+Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, VARIANT, FLATTEN and QUALIFY, data protection, streams, tasks and dynamic tables, dbt on Snowflake, governance, performance and Python.
+11 stages, 86 items.
 
 - Stage 0 — Orientation
   - What is Snowflake?
@@ -94,11 +94,38 @@ Learn the Snowflake cloud data warehouse on your own trial account: architecture
   - dbt Projects on Snowflake
   - Deploy and run the project inside Snowflake (exercise)
   - Schedule the project with a task (exercise)
+- Stage 8 — Governance
+  - Masking policies
+  - Mask the email column (exercise)
+  - Row access policies
+  - Filter orders by role (exercise)
+  - Tags and classification
+  - Mask a column through a tag (exercise)
+  - Classify the customer table (exercise)
+  - Data quality and lineage
+- Stage 9 — Performance
+  - Reading a query profile
+  - Read a query's operator statistics (exercise)
+  - Result cache, warehouse cache and metadata
+  - Reuse a cached result (exercise)
+  - Micro-partitions and clustering
+  - Cluster a copy of the orders (exercise)
+  - Search optimization and query acceleration
+  - Add search optimization (exercise)
+  - Estimate query acceleration (exercise)
+- Stage 10 — Python in Snowflake
+  - Python UDFs
+  - Write a Python UDF (exercise)
+  - Snowpark DataFrames and stored procedures
+  - A Python stored procedure with Snowpark (exercise)
+  - Run Snowpark from your laptop (exercise)
+  - Notebooks in Workspaces
+  - Push a notebook to the course workspace (exercise)
 
 ## 5. Working with AI Agents (hands-on)
 
-Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop and guardrails.
-5 stages, 28 items.
+Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop, guardrails and MCP.
+6 stages, 33 items.
 
 - Stage 0 — Working with agents
   - What is an AI agent?
@@ -133,3 +160,9 @@ Work with AI agents on data: how coding agents use context, rules and MCP, then 
   - Budgets and approval
   - Stop at a token budget (exercise)
   - Ask before running a query (exercise)
+- Stage 5 — MCP
+  - MCP: hosts, clients and servers
+  - A Snowflake MCP server (exercise)
+  - An MCP client over stdio (exercise)
+  - MCP in Claude Code, Cursor and Snowflake
+  - An agent with MCP tools (exercise)
