@@ -24,7 +24,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 18. Lessons are written in Markdown and built with a copy of `terminal/build_lessons.py`, which adds a `<title>` (the lesson chat uses it) and the chat include.
 19. No icons or emoji anywhere in the new CLIs. No `COURSE_EMOJI`.
 20. Copy dbt's `quiz/loader.py` (Airflow's silently skips stage quizzes).
-21. Build in phases. Phase 1: remove dbt-snowflake, both checkers, Stages 0 and 1 of both courses with drawings, root registration. Later stages only after phase 1 passes a live smoke test. Amended 2026-12-05: the user chose to build phase 2 (Snowflake Stages 2 to 4, AI agents Stages 2 and 3) before the phase 1 smoke test; both are smoke-tested together. Amended again 2026-12-05: the user chose to build phase 3 (Snowflake Stages 5 to 7, AI agents Stage 4) before any smoke test; all three phases are smoke-tested together.
+21. Build in phases. Phase 1: remove dbt-snowflake, both checkers, Stages 0 and 1 of both courses with drawings, root registration. Later stages only after phase 1 passes a live smoke test. Amended 2026-12-05: the user chose to build phase 2 (Snowflake Stages 2 to 4, AI agents Stages 2 and 3) before the phase 1 smoke test; both are smoke-tested together. Amended again 2026-12-05: the user chose to build phase 3 (Snowflake Stages 5 to 7, AI agents Stage 4) before any smoke test; all three phases are smoke-tested together. Amended 2026-12-06: phase 4 (Snowflake Stages 8 to 10, AI agents Stage 5) is also built before any smoke test, and AI agents Stages 5 and 6 are swapped so Cortex Agents follows Snowflake Stage 13 (Cortex AI) in phase 5.
 
 ## Snowflake course outline (about 40 exercises)
 
@@ -55,8 +55,8 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 | 2 | Tools | tool schemas, the tool-use cycle, `run_sql` and `describe_table` on Snowflake |
 | 3 | The agent loop | multi-step runs, stop conditions, turn limit, error recovery |
 | 4 | Guardrails | read-only role, SQL allowlist, cost limits, human approval |
-| 5 | Cortex Agents | calling Snowflake's managed agents, compared with the hand-built one; Snowflake Intelligence lesson |
-| 6 | MCP | the Snowflake tools as an MCP server, called from a client |
+| 5 | MCP | the Snowflake tools as an MCP server, called from a client |
+| 6 | Cortex Agents | calling Snowflake's managed agents, compared with the hand-built one; Snowflake Intelligence lesson (after Snowflake Stage 13) |
 | 7 | Evals | a question set graded against answers computed with SQL |
 | 8 | Capstone | a data analyst agent end to end |
 
