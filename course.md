@@ -21,8 +21,8 @@ Write Airflow 3 DAGs: scheduling, retries, branching, sensors, pools, dynamic ta
 
 ## 4. Snowflake (hands-on)
 
-Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, and VARIANT, FLATTEN and QUALIFY.
-5 stages, 35 items.
+Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, VARIANT, FLATTEN and QUALIFY, data protection, streams, tasks and dynamic tables, and dbt on Snowflake.
+8 stages, 62 items.
 
 - Stage 0 — Orientation
   - What is Snowflake?
@@ -64,11 +64,41 @@ Learn the Snowflake cloud data warehouse on your own trial account: architecture
   - Flatten the order items (exercise)
   - QUALIFY
   - Latest status per order (exercise)
+- Stage 5 — Data protection
+  - Time Travel
+  - Restore deleted rows (exercise)
+  - Undrop a table (exercise)
+  - Fail-safe and retention
+  - Set retention and use a transient table (exercise)
+  - Zero-copy cloning
+  - Clone a schema (exercise)
+- Stage 6 — Pipelines inside Snowflake
+  - Streams
+  - Capture changes with a stream (exercise)
+  - Tasks and task graphs
+  - Apply the stream with a task (exercise)
+  - Run a small task graph (exercise)
+  - Dynamic tables
+  - Create a dynamic table (exercise)
+  - Slowly changing dimension with a dynamic table (exercise)
+- Stage 7 — dbt on Snowflake
+  - dbt on Snowflake: setup
+  - Create the dbt role and service user (exercise)
+  - Declare the sources and build staging (exercise)
+  - Snowflake materializations in dbt
+  - A permanent table on its own warehouse (exercise)
+  - A dynamic table built by dbt (exercise)
+  - An incremental model with merge (exercise)
+  - CI on a zero-copy clone
+  - Run dbt against a cloned CI schema (exercise)
+  - dbt Projects on Snowflake
+  - Deploy and run the project inside Snowflake (exercise)
+  - Schedule the project with a task (exercise)
 
 ## 5. Working with AI Agents (hands-on)
 
-Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools and the agent loop.
-4 stages, 22 items.
+Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop and guardrails.
+5 stages, 28 items.
 
 - Stage 0 — Working with agents
   - What is an AI agent?
@@ -96,3 +126,10 @@ Work with AI agents on data: how coding agents use context, rules and MCP, then 
   - Know why the loop stopped (exercise)
   - Errors and recovery
   - Turn tool errors into results (exercise)
+- Stage 4 — Guardrails
+  - Defense in depth
+  - Allow only read-only SQL (exercise)
+  - A read-only session with limits (exercise)
+  - Budgets and approval
+  - Stop at a token budget (exercise)
+  - Ask before running a query (exercise)

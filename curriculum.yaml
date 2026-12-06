@@ -1904,7 +1904,8 @@ courses:
       file: airflow/lessons/observability.html
 - id: snowflake
   title: Snowflake
-  summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, and VARIANT, FLATTEN and QUALIFY.'
+  summary: 'Learn the Snowflake cloud data warehouse on your own trial account: architecture, warehouses and cost guardrails, roles and access control, loading data, data protection, streams, tasks and
+    dynamic tables, and dbt on Snowflake.'
   folder: snowflake
   stages:
   - id: stage_0_orientation
@@ -2426,9 +2427,553 @@ courses:
           name: 17 orders end completed
           sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.LATEST_ORDER_STATUS WHERE EVENT = 'completed'
           expected: '17'
+  - id: stage_5_data_protection
+    title: Stage 5 — Data protection
+    items:
+    - id: time_travel_undrop
+      title: Time Travel
+      type: lesson
+      file: snowflake/lessons/stage5/time_travel.html
+    - id: time_travel
+      title: Restore deleted rows
+      type: exercise
+      lesson: snowflake/lessons/stage5/time_travel.html
+      exercise: snowflake/exercises/stage5/time_travel.sql
+      original: snowflake/originals/stage5/time_travel.sql
+      hints: snowflake/hints/stage5/time_travel.md
+      quiz: snowflake/quiz/stage5.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: ORDERS_RESTORED has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_RESTORED
+          expected: '99'
+        - type: query_value
+          name: ORDERS_TT has 95 rows (99 minus 4 returned)
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_TT
+          expected: '95'
+    - id: undrop
+      title: Undrop a table
+      type: exercise
+      lesson: snowflake/lessons/stage5/time_travel.html
+      exercise: snowflake/exercises/stage5/undrop.sql
+      original: snowflake/originals/stage5/undrop.sql
+      hints: snowflake/hints/stage5/undrop.md
+      quiz: snowflake/quiz/stage5.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: TABLES
+          name: ORDERS_TT
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: query_value
+          name: UNDROP TABLE ORDERS_TT ran in this check
+          sql: SELECT IFF(COUNT(*) >= 1, 'yes', 'no') FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_SESSION(RESULT_LIMIT => 1000)) WHERE QUERY_TEXT ILIKE 'UNDROP TABLE%ORDERS_TT%' AND UPPER(EXECUTION_STATUS)
+            = 'SUCCESS'
+          expected: 'yes'
+    - id: fail_safe
+      title: Fail-safe and retention
+      type: lesson
+      file: snowflake/lessons/stage5/fail_safe.html
+    - id: retention
+      title: Set retention and use a transient table
+      type: exercise
+      lesson: snowflake/lessons/stage5/fail_safe.html
+      exercise: snowflake/exercises/stage5/retention.sql
+      original: snowflake/originals/stage5/retention.sql
+      hints: snowflake/hints/stage5/retention.md
+      quiz: snowflake/quiz/stage5.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: TABLES
+          name: ORDERS_RESTORED
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: retention_time
+          expected: '7'
+        - type: object_property
+          show: TABLES
+          name: SCRATCH
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: kind
+          expected: TRANSIENT
+        - type: object_property
+          show: TABLES
+          name: SCRATCH
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: retention_time
+          expected: '0'
+    - id: zero_copy_clone
+      title: Zero-copy cloning
+      type: lesson
+      file: snowflake/lessons/stage5/zero_copy_clone.html
+    - id: clone_schema
+      title: Clone a schema
+      type: exercise
+      lesson: snowflake/lessons/stage5/zero_copy_clone.html
+      exercise: snowflake/exercises/stage5/clone_schema.sql
+      original: snowflake/originals/stage5/clone_schema.sql
+      hints: snowflake/hints/stage5/clone_schema.md
+      quiz: snowflake/quiz/stage5.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: RAW_DEV.RAW_ORDERS has 89 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW_DEV.RAW_ORDERS
+          expected: '89'
+        - type: query_value
+          name: RAW.RAW_ORDERS still has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS
+          expected: '99'
+  - id: stage_6_pipelines
+    title: Stage 6 — Pipelines inside Snowflake
+    items:
+    - id: streams
+      title: Streams
+      type: lesson
+      file: snowflake/lessons/stage6/streams.html
+    - id: stream_changes
+      title: Capture changes with a stream
+      type: exercise
+      lesson: snowflake/lessons/stage6/streams.html
+      exercise: snowflake/exercises/stage6/stream_changes.sql
+      original: snowflake/originals/stage6/stream_changes.sql
+      hints: snowflake/hints/stage6/stream_changes.md
+      quiz: snowflake/quiz/stage6.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: ORDERS_STREAM has 3 inserted rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_STREAM WHERE METADATA$ACTION = 'INSERT' AND NOT METADATA$ISUPDATE
+          expected: '3'
+        - type: query_value
+          name: ORDERS_STREAM has 2 update rows (one DELETE, one INSERT)
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_STREAM WHERE METADATA$ISUPDATE
+          expected: '2'
+    - id: tasks
+      title: Tasks and task graphs
+      type: lesson
+      file: snowflake/lessons/stage6/tasks.html
+    - id: task_merge
+      title: Apply the stream with a task
+      type: exercise
+      lesson: snowflake/lessons/stage6/tasks.html
+      exercise: snowflake/exercises/stage6/task_merge.sql
+      original: snowflake/originals/stage6/task_merge.sql
+      hints: snowflake/hints/stage6/task_merge.md
+      quiz: snowflake/quiz/stage6.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_text
+          show: TASKS
+          name: APPLY_ORDERS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: condition
+          contains: SYSTEM$STREAM_HAS_DATA
+        - type: object_property
+          show: TASKS
+          name: APPLY_ORDERS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: state
+          expected: suspended
+        - type: task_history
+          task: LEARN_SNOWFLAKE.WORK.APPLY_ORDERS
+          expected: SUCCEEDED
+        - type: query_value
+          name: ORDERS_CURRENT has orders 1001 to 1003
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.ORDERS_CURRENT WHERE ID BETWEEN 1001 AND 1003
+          expected: '3'
+    - id: task_graph
+      title: Run a small task graph
+      type: exercise
+      lesson: snowflake/lessons/stage6/tasks.html
+      exercise: snowflake/exercises/stage6/task_graph.sql
+      original: snowflake/originals/stage6/task_graph.sql
+      hints: snowflake/hints/stage6/task_graph.md
+      quiz: snowflake/quiz/stage6.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_text
+          show: TASKS
+          name: GRAPH_CHILD
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: predecessors
+          contains: GRAPH_ROOT
+        - type: object_property
+          show: TASKS
+          name: GRAPH_ROOT
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: state
+          expected: suspended
+        - type: task_history
+          task: LEARN_SNOWFLAKE.WORK.GRAPH_CHILD
+          expected: SUCCEEDED
+          wait_seconds: 120
+    - id: dynamic_tables
+      title: Dynamic tables
+      type: lesson
+      file: snowflake/lessons/stage6/dynamic_tables.html
+    - id: dynamic_table
+      title: Create a dynamic table
+      type: exercise
+      lesson: snowflake/lessons/stage6/dynamic_tables.html
+      exercise: snowflake/exercises/stage6/dynamic_table.sql
+      original: snowflake/originals/stage6/dynamic_table.sql
+      hints: snowflake/hints/stage6/dynamic_table.md
+      quiz: snowflake/quiz/stage6.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: DYNAMIC TABLES
+          name: CUSTOMER_ORDER_COUNTS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: query_value
+          name: CUSTOMER_ORDER_COUNTS has 62 rows, one per customer with orders
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_ORDER_COUNTS
+          expected: '62'
+        - type: query_value
+          name: CUSTOMER_ORDER_COUNTS target lag is 1 hour (3600 seconds)
+          sql: "SELECT MAX(TARGET_LAG_SEC) FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.DYNAMIC_TABLES(\n  NAME => 'LEARN_SNOWFLAKE.WORK.CUSTOMER_ORDER_COUNTS'))"
+          expected: '3600'
+        - type: object_property
+          show: DYNAMIC TABLES
+          name: CUSTOMER_ORDER_COUNTS
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: scheduling_state
+          expected: SUSPENDED
+    - id: scd2_dynamic
+      title: Slowly changing dimension with a dynamic table
+      type: exercise
+      lesson: snowflake/lessons/stage6/dynamic_tables.html
+      exercise: snowflake/exercises/stage6/scd2_dynamic.sql
+      original: snowflake/originals/stage6/scd2_dynamic.sql
+      hints: snowflake/hints/stage6/scd2_dynamic.md
+      quiz: snowflake/quiz/stage6.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: query_value
+          name: CUSTOMER_SCD2 has 8 rows, one per change
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_SCD2
+          expected: '8'
+        - type: query_value
+          name: 5 rows are current, one per customer
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_SCD2 WHERE IS_CURRENT
+          expected: '5'
+        - type: query_value
+          name: no current row has a VALID_TO
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_SCD2 WHERE IS_CURRENT AND VALID_TO IS NOT NULL
+          expected: '0'
+        - type: object_property
+          show: DYNAMIC TABLES
+          name: CUSTOMER_SCD2
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: scheduling_state
+          expected: SUSPENDED
+  - id: stage_7_dbt
+    title: Stage 7 — dbt on Snowflake
+    items:
+    - id: dbt_snowflake_setup
+      title: 'dbt on Snowflake: setup'
+      type: lesson
+      file: snowflake/lessons/stage7/dbt_snowflake_setup.html
+    - id: dbt_user
+      title: Create the dbt role and service user
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_snowflake_setup.html
+      exercise: snowflake/exercises/stage7/dbt_user.sql
+      original: snowflake/originals/stage7/dbt_user.sql
+      hints: snowflake/hints/stage7/dbt_user.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: ROLES
+          name: LEARN_TRANSFORMER
+        - type: grant_exists
+          role: LEARN_ROLE
+          privilege: USAGE
+          'on': ROLE
+          name: LEARN_TRANSFORMER
+        - type: grant_exists
+          role: LEARN_TRANSFORMER
+          privilege: USAGE
+          'on': DATABASE
+          name: LEARN_SNOWFLAKE
+        - type: grant_exists
+          role: LEARN_TRANSFORMER
+          privilege: CREATE SCHEMA
+          'on': DATABASE
+          name: LEARN_SNOWFLAKE
+        - type: grant_exists
+          role: LEARN_TRANSFORMER
+          privilege: USAGE
+          'on': SCHEMA
+          name: LEARN_SNOWFLAKE.RAW
+        - type: grant_exists
+          future: true
+          role: LEARN_TRANSFORMER
+          privilege: SELECT
+          'on': TABLE
+          schema: LEARN_SNOWFLAKE.RAW
+        - type: grant_exists
+          role: LEARN_TRANSFORMER
+          privilege: USAGE
+          'on': WAREHOUSE
+          name: LEARN_WH
+        - type: grant_exists
+          role: LEARN_TRANSFORMER
+          privilege: USAGE
+          'on': WAREHOUSE
+          name: LEARN_WH_LOAD
+        - type: describe_property
+          describe: USER LEARN_DBT
+          property: TYPE
+          expected: SERVICE
+        - type: describe_property
+          describe: USER LEARN_DBT
+          property: DEFAULT_ROLE
+          expected: LEARN_TRANSFORMER
+        - type: describe_property
+          describe: USER LEARN_DBT
+          property: RSA_PUBLIC_KEY_FP
+          startswith: 'SHA256:'
+        - type: query_value
+          name: LEARN_DBT holds LEARN_TRANSFORMER
+          sql: SHOW GRANTS TO USER LEARN_DBT; SELECT COUNT(*) FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE "role" = 'LEARN_TRANSFORMER'
+          expected: '1'
+    - id: staging_models
+      title: Declare the sources and build staging
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_snowflake_setup.html
+      exercise: snowflake/exercises/stage7/learn_dbt/models/staging/_sources.yml
+      original: snowflake/originals/stage7/learn_dbt/models/staging/_sources.yml
+      hints: snowflake/hints/stage7/staging_models.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - staging
+        - type: object_exists
+          show: VIEWS
+          name: STG_ORDERS
+          in: SCHEMA LEARN_SNOWFLAKE.DBT_DEV
+        - type: query_value
+          name: DBT_DEV.STG_ORDERS has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_DEV.STG_ORDERS
+          expected: '99'
+    - id: dbt_materializations
+      title: Snowflake materializations in dbt
+      type: lesson
+      file: snowflake/lessons/stage7/dbt_materializations.html
+    - id: permanent_mart
+      title: A permanent table on its own warehouse
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_materializations.html
+      exercise: snowflake/exercises/stage7/learn_dbt/models/marts/customer_orders.sql
+      original: snowflake/originals/stage7/learn_dbt/models/marts/customer_orders.sql
+      hints: snowflake/hints/stage7/permanent_mart.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - customer_orders
+        - type: object_property
+          show: TABLES
+          name: CUSTOMER_ORDERS
+          in: SCHEMA LEARN_SNOWFLAKE.DBT_DEV
+          column: kind
+          expected: TABLE
+        - type: query_value
+          name: CUSTOMER_ORDERS has 100 rows, one per customer
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_DEV.CUSTOMER_ORDERS
+          expected: '100'
+        - type: query_value
+          name: the latest CREATE of CUSTOMER_ORDERS ran on LEARN_WH_LOAD
+          sql: "USE ROLE ACCOUNTADMIN; SELECT IFF(MAX_BY(WAREHOUSE_NAME, START_TIME) = 'LEARN_WH_LOAD', 'yes', 'no') FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_USER(\n  USER_NAME =>\
+            \ 'LEARN_DBT', RESULT_LIMIT => 1000))\nWHERE QUERY_TEXT ILIKE '%create or replace%table %dbt_dev.customer_orders%' AND UPPER(EXECUTION_STATUS) = 'SUCCESS'"
+          expected: 'yes'
+    - id: dynamic_mart
+      title: A dynamic table built by dbt
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_materializations.html
+      exercise: snowflake/exercises/stage7/learn_dbt/models/marts/customer_order_counts_dt.sql
+      original: snowflake/originals/stage7/learn_dbt/models/marts/customer_order_counts_dt.sql
+      hints: snowflake/hints/stage7/dynamic_mart.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - customer_order_counts_dt
+          - --full-refresh
+        - type: object_exists
+          show: DYNAMIC TABLES
+          name: CUSTOMER_ORDER_COUNTS_DT
+          in: SCHEMA LEARN_SNOWFLAKE.DBT_DEV
+        - type: query_value
+          name: CUSTOMER_ORDER_COUNTS_DT has 62 rows, one per customer with orders
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_DEV.CUSTOMER_ORDER_COUNTS_DT
+          expected: '62'
+        - type: object_property
+          show: DYNAMIC TABLES
+          name: CUSTOMER_ORDER_COUNTS_DT
+          in: SCHEMA LEARN_SNOWFLAKE.DBT_DEV
+          column: scheduling_state
+          expected: SUSPENDED
+    - id: incremental_merge
+      title: An incremental model with merge
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_materializations.html
+      exercise: snowflake/exercises/stage7/learn_dbt/models/marts/orders.sql
+      original: snowflake/originals/stage7/learn_dbt/models/marts/orders.sql
+      hints: snowflake/hints/stage7/incremental_merge.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - orders
+          - --full-refresh
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - orders
+        - type: query_value
+          name: DBT_DEV.ORDERS has 99 rows, no duplicates after the merge
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_DEV.ORDERS
+          expected: '99'
+        - type: query_value
+          name: LEARN_DBT ran a MERGE into DBT_DEV.ORDERS
+          sql: "USE ROLE ACCOUNTADMIN; SELECT IFF(COUNT(*) > 0, 'yes', 'no') FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_USER(\n  USER_NAME => 'LEARN_DBT', RESULT_LIMIT => 1000))\nWHERE\
+            \ QUERY_TEXT ILIKE '%merge into %dbt_dev.orders as%' AND UPPER(EXECUTION_STATUS) = 'SUCCESS'"
+          expected: 'yes'
+    - id: dbt_ci_clone
+      title: CI on a zero-copy clone
+      type: lesson
+      file: snowflake/lessons/stage7/dbt_ci_clone.html
+    - id: ci_clone
+      title: Run dbt against a cloned CI schema
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_ci_clone.html
+      exercise: snowflake/exercises/stage7/ci_clone.sql
+      original: snowflake/originals/stage7/ci_clone.sql
+      hints: snowflake/hints/stage7/ci_clone.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_property
+          show: SCHEMAS
+          name: DBT_CI
+          in: DATABASE LEARN_SNOWFLAKE
+          column: owner
+          expected: LEARN_TRANSFORMER
+        - type: dbt_command
+          args:
+          - build
+          - --select
+          - orders
+          target: ci
+        - type: query_value
+          name: DBT_CI.ORDERS has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_CI.ORDERS
+          expected: '99'
+        - type: query_value
+          name: LEARN_DBT ran a MERGE into DBT_CI.ORDERS
+          sql: "USE ROLE ACCOUNTADMIN; SELECT IFF(COUNT(*) > 0, 'yes', 'no') FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_USER(\n  USER_NAME => 'LEARN_DBT', RESULT_LIMIT => 1000))\nWHERE\
+            \ QUERY_TEXT ILIKE '%merge into %dbt_ci.orders as%' AND UPPER(EXECUTION_STATUS) = 'SUCCESS'"
+          expected: 'yes'
+    - id: dbt_projects_on_snowflake
+      title: dbt Projects on Snowflake
+      type: lesson
+      file: snowflake/lessons/stage7/dbt_projects_on_snowflake.html
+    - id: dbt_project_object
+      title: Deploy and run the project inside Snowflake
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_projects_on_snowflake.html
+      exercise: snowflake/exercises/stage7/dbt_project_object.sql
+      original: snowflake/originals/stage7/dbt_project_object.sql
+      hints: snowflake/hints/stage7/dbt_project_object.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_exists
+          show: DBT PROJECTS
+          name: LEARN_DBT
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+        - type: query_value
+          name: DBT_PROD.ORDERS has 99 rows
+          sql: SELECT COUNT(*) FROM LEARN_SNOWFLAKE.DBT_PROD.ORDERS
+          expected: '99'
+    - id: schedule_dbt
+      title: Schedule the project with a task
+      type: exercise
+      lesson: snowflake/lessons/stage7/dbt_projects_on_snowflake.html
+      exercise: snowflake/exercises/stage7/schedule_dbt.sql
+      original: snowflake/originals/stage7/schedule_dbt.sql
+      hints: snowflake/hints/stage7/schedule_dbt.md
+      quiz: snowflake/quiz/stage7.yaml
+      verifier: snowflake
+      snowflake_checks:
+        rules:
+        - type: run_file
+        - type: object_text
+          show: TASKS
+          name: DBT_NIGHTLY
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: definition
+          contains: EXECUTE DBT PROJECT
+        - type: object_property
+          show: TASKS
+          name: DBT_NIGHTLY
+          in: SCHEMA LEARN_SNOWFLAKE.WORK
+          column: state
+          expected: suspended
+        - type: task_history
+          task: LEARN_SNOWFLAKE.WORK.DBT_NIGHTLY
+          expected: SUCCEEDED
+          wait_seconds: 300
 - id: ai-agents
   title: Working with AI Agents
-  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools and the agent loop.'
+  summary: 'Work with AI agents on data: how coding agents use context, rules and MCP, then build your own with the Anthropic SDK, from a first call to tools, the agent loop and guardrails.'
   folder: ai-agents
   stages:
   - id: stage_0_orientation
@@ -2678,3 +3223,90 @@ courses:
               stop: end_turn
             contains:
               answer: '99'
+  - id: stage_4_guardrails
+    title: Stage 4 — Guardrails
+    items:
+    - id: defense_in_depth
+      title: Defense in depth
+      type: lesson
+      file: ai-agents/lessons/stage4/defense_in_depth.html
+      quiz: ai-agents/quiz/stage4.yaml
+    - id: sql_guard
+      title: Allow only read-only SQL
+      type: exercise
+      lesson: ai-agents/lessons/stage4/defense_in_depth.html
+      exercise: ai-agents/exercises/stage4/sql_guard.py
+      original: ai-agents/originals/stage4/sql_guard.py
+      hints: ai-agents/hints/stage4/sql_guard.md
+      quiz: ai-agents/quiz/stage4.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage4/test_sql_guard.py
+        live:
+        - call: exercises.stage4.sql_guard:guarded_run_sql
+          with:
+          - snowflake
+          args:
+          - DELETE FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS
+          expect:
+            keys:
+            - error
+    - id: session_guard
+      title: A read-only session with limits
+      type: exercise
+      lesson: ai-agents/lessons/stage4/defense_in_depth.html
+      exercise: ai-agents/exercises/stage4/session_guard.py
+      original: ai-agents/originals/stage4/session_guard.py
+      hints: ai-agents/hints/stage4/session_guard.md
+      quiz: ai-agents/quiz/stage4.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage4/test_session_guard.py
+        live:
+        - call: exercises.stage4.session_guard:prepare
+          with:
+          - snowflake
+          expect:
+            equals:
+              role: LEARN_READER
+              warehouse: LEARN_WH
+              timeout: 30
+    - id: budgets_approval
+      title: Budgets and approval
+      type: lesson
+      file: ai-agents/lessons/stage4/budgets_approval.html
+      quiz: ai-agents/quiz/stage4.yaml
+    - id: token_budget
+      title: Stop at a token budget
+      type: exercise
+      lesson: ai-agents/lessons/stage4/budgets_approval.html
+      exercise: ai-agents/exercises/stage4/token_budget.py
+      original: ai-agents/originals/stage4/token_budget.py
+      hints: ai-agents/hints/stage4/token_budget.md
+      quiz: ai-agents/quiz/stage4.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage4/test_token_budget.py
+        live:
+        - call: exercises.stage4.token_budget:run_agent
+          with:
+          - client
+          - snowflake
+          args:
+          - How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDERS?
+          expect:
+            contains:
+              answer: '99'
+            equals:
+              stop: end_turn
+    - id: human_approval
+      title: Ask before running a query
+      type: exercise
+      lesson: ai-agents/lessons/stage4/budgets_approval.html
+      exercise: ai-agents/exercises/stage4/human_approval.py
+      original: ai-agents/originals/stage4/human_approval.py
+      hints: ai-agents/hints/stage4/human_approval.md
+      quiz: ai-agents/quiz/stage4.yaml
+      verifier: agent
+      agent_checks:
+        fixed: tests/stage4/test_human_approval.py
