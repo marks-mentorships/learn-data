@@ -1,5 +1,11 @@
 # Learn Data
 
+> **This repo is being retired.** The courses are moving to their own repos, which get every new stage:
+> [learn_snowflake](https://github.com/marks-mentorships/learn_snowflake) (now Stages 0 to 14),
+> [learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents) (now Stages 0 to 8) and
+> [learn_terminal](https://github.com/marks-mentorships/learn_terminal).
+> The copies here are no longer updated.
+
 Free, hands-on courses that run in your terminal. You write the code, a checker runs it, and you fix it until it passes.
 
 **Browse every lesson:** https://marks-mentorships.github.io/learn-data/

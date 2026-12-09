@@ -1,5 +1,7 @@
 # Learn AI Agents
 
+> **This course has moved to [learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents).** That repo has the newest stages. This copy is no longer updated.
+
 An interactive, rustlings-style CLI for working with AI agents on data. You read how coding agents work, then build a small agent yourself with the Anthropic Python SDK, and a checker confirms each exercise.
 
 ## Before you start
