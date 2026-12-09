@@ -1,5 +1,7 @@
 # Learn Snowflake
 
+> **This course has moved to [learn_snowflake](https://github.com/marks-mentorships/learn_snowflake).** That repo has the newest stages. This copy is no longer updated.
+
 An interactive, rustlings-style CLI for learning Snowflake. You write SQL exercises, and the checker reads your own Snowflake trial account to confirm each one.
 
 ## Before you start
